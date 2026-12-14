@@ -283,8 +283,128 @@ button{cursor:pointer}
 #scr-home .x-btn:hover{color:#fff;background:rgba(126,23,36,.7)}
 #scr-home .btn.ghost{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25);color:rgba(243,233,210,.85)}
 #scr-home .btn.ghost:hover{color:#E9CD7E}
-#scr-home .btn.primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.4)}
-#scr-home .icon-btn{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+
+/* =========================================================
+   Ruumilised klaasnupud (liquid glass)
+   kiht 1: toonitud klaaskeha  kiht 2: ülemine peegeldus (::before)
+   kiht 3: alumine valgusmurre (::after)  kiht 4: serv + mitmekihiline vari
+   ========================================================= */
+.btn,.icon-btn,.x-btn,.seg button{
+  position:relative;isolation:isolate;overflow:hidden;
+  transition-property:transform,filter,opacity;transition-duration:.38s,.2s,.2s;
+  transition-timing-function:cubic-bezier(.34,1.56,.64,1),ease,ease;
+  -webkit-tap-highlight-color:transparent}
+.btn::before,.icon-btn::before,.x-btn::before,.seg button.on::before{
+  content:"";position:absolute;inset:2px 4px 48% 4px;border-radius:999px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.28) 70%,rgba(255,255,255,0) 100%);
+  transition:opacity .2s ease}
+.btn::after,.icon-btn::after,.seg button.on::after{
+  content:"";position:absolute;left:16%;right:16%;bottom:1px;height:46%;border-radius:999px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.65),rgba(255,255,255,0) 70%);filter:blur(1.5px)}
+
+/* neutraalne klaas */
+.btn,.icon-btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.5) 55%,rgba(255,255,255,.62) 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,1),
+    inset 0 -1px 1px rgba(255,255,255,.55),
+    inset 0 0 0 1px rgba(255,255,255,.55),
+    inset 0 -12px 20px -10px rgba(28,39,71,.16),
+    0 1px 2px rgba(28,39,71,.14),
+    0 6px 14px -3px rgba(28,39,71,.16),
+    0 18px 34px -10px rgba(28,39,71,.22)}
+.btn:hover:not(:disabled),.icon-btn:hover{transform:translateY(-2px);filter:brightness(1.04) saturate(1.08)}
+.btn:active:not(:disabled),.icon-btn:active{transform:translateY(1px) scale(.965);filter:brightness(.97);transition-duration:.08s,.08s,.08s}
+.btn:active:not(:disabled)::before,.icon-btn:active::before{opacity:.55}
+.btn:focus-visible,.icon-btn:focus-visible,.seg button:focus-visible{outline:3px solid rgba(194,149,63,.75);outline-offset:3px}
+.btn:disabled{filter:saturate(.35);opacity:.5;transform:none}
+.btn:disabled::after{opacity:.3}
+
+/* burgundia klaas */
+.btn.primary{color:#fff;text-shadow:0 1px 1px rgba(60,0,10,.35);
+  background:linear-gradient(180deg,#C2485E 0%,#9A2A3E 42%,#7E1724 78%,#8E2338 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.7),
+    inset 0 0 0 1px rgba(255,255,255,.16),
+    inset 0 -1px 1px rgba(255,200,200,.35),
+    inset 0 -14px 22px -10px rgba(255,150,160,.45),
+    0 1px 2px rgba(60,0,10,.35),
+    0 8px 18px -4px rgba(126,23,36,.48),
+    0 22px 40px -12px rgba(126,23,36,.5)}
+.btn.primary::before{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.08) 75%,transparent)}
+.btn.primary::after{background:radial-gradient(ellipse at 50% 100%,rgba(255,170,180,.75),transparent 70%)}
+
+/* sügavroheline klaas */
+.btn.green{color:#fff;text-shadow:0 1px 1px rgba(0,30,30,.35);
+  background:linear-gradient(180deg,#4F908A 0%,#2C6669 42%,#1D4A4E 78%,#245A5E 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.7),
+    inset 0 0 0 1px rgba(255,255,255,.16),
+    inset 0 -1px 1px rgba(190,255,240,.35),
+    inset 0 -14px 22px -10px rgba(140,230,215,.45),
+    0 1px 2px rgba(0,30,30,.35),
+    0 8px 18px -4px rgba(31,76,82,.48),
+    0 22px 40px -12px rgba(31,76,82,.5)}
+.btn.green::before{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.08) 75%,transparent)}
+.btn.green::after{background:radial-gradient(ellipse at 50% 100%,rgba(150,240,225,.7),transparent 70%)}
+
+/* läbipaistev "lisa" nupp – klaasist, mitte kriipsjoon */
+.btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.25));color:var(--muted);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -10px 18px -10px rgba(28,39,71,.14),0 4px 12px -4px rgba(28,39,71,.16)}
+#scr-home .btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));color:#F3E9D2;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -12px 20px -12px rgba(233,205,126,.35),0 8px 20px -8px rgba(0,0,0,.45)}
+#scr-home .btn.ghost::before{background:linear-gradient(180deg,rgba(255,255,255,.35),transparent)}
+#scr-home .btn.ghost::after{background:radial-gradient(ellipse at 50% 100%,rgba(233,205,126,.45),transparent 70%)}
+#scr-home .icon-btn{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.2),0 10px 24px -8px rgba(0,0,0,.5)}
+#scr-home .icon-btn::before{background:linear-gradient(180deg,rgba(255,255,255,.5),transparent)}
+#scr-home .btn.primary{box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -14px 22px -10px rgba(255,150,160,.45),0 2px 3px rgba(0,0,0,.4),0 14px 30px -8px rgba(0,0,0,.55),0 0 40px -6px rgba(194,72,94,.45)}
+
+/* väike × nupp */
+.x-btn{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.4));
+  box-shadow:inset 0 1px 1px #fff,inset 0 0 0 1px rgba(255,255,255,.5),0 4px 10px -3px rgba(28,39,71,.25)}
+.x-btn::before{inset:2px 5px 50% 5px}
+.x-btn:active{transform:scale(.9)}
+#scr-home .x-btn{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.15),0 6px 14px -4px rgba(0,0,0,.5)}
+#scr-home .x-btn::before{background:linear-gradient(180deg,rgba(255,255,255,.4),transparent)}
+
+/* +/−/0 lüliti: süvistatud rada, valitud nupp tõuseb klaasina esile */
+.seg{background:rgba(28,39,71,.06);box-shadow:inset 0 2px 4px rgba(28,39,71,.14),inset 0 0 0 1px rgba(255,255,255,.6),0 1px 0 rgba(255,255,255,.9)}
+.seg button.on{transform:translateY(-1px)}
+.seg button.on.plus{background:linear-gradient(180deg,#4F908A,#245A5E 60%,#2C6669);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -8px 14px -8px rgba(140,230,215,.5),0 2px 3px rgba(0,30,30,.3),0 8px 16px -6px rgba(31,76,82,.55)}
+.seg button.on.minus{background:linear-gradient(180deg,#C2485E,#8E2338 60%,#9A2A3E);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -8px 14px -8px rgba(255,150,160,.5),0 2px 3px rgba(60,0,10,.3),0 8px 16px -6px rgba(126,23,36,.55)}
+.seg button.on.zero{background:linear-gradient(180deg,#3A4670,#1C2747 60%,#26325A);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -8px 14px -8px rgba(150,170,230,.45),0 2px 3px rgba(0,0,20,.3),0 8px 16px -6px rgba(28,39,71,.55)}
+.seg button.on::before{inset:1px 3px 50% 3px;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent)}
+.seg button:active{transform:scale(.94)}
+
+/* mängulaua kaardid: paks värviline klaas */
+.cell:hover:not(.used){transform:none}
+.cell .ball{isolation:isolate;overflow:hidden;border-radius:18px;
+  transition-property:transform,filter;transition-duration:.4s,.2s;transition-timing-function:cubic-bezier(.34,1.56,.64,1),ease;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.75),
+    inset 0 0 0 1px rgba(255,255,255,.18),
+    inset 0 -1px 1px rgba(255,255,255,.35),
+    inset 0 -18px 30px -14px rgba(255,255,255,.4),
+    0 2px 3px rgba(0,0,0,.18),
+    0 12px 24px -6px color-mix(in srgb,var(--vc) 55%,transparent),
+    0 28px 44px -18px color-mix(in srgb,var(--vc) 55%,transparent)}
+.cell .ball::before{content:"";position:absolute;inset:3px 5px 52% 5px;border-radius:15px 15px 40% 40% / 15px 15px 22px 22px;z-index:-1;
+  background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.1) 80%,transparent)}
+.cell .ball::after{content:"";position:absolute;left:12%;right:12%;bottom:-6%;height:46%;border-radius:50%;z-index:-1;
+  background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.55),transparent 68%);filter:blur(3px)}
+.cell .num{position:relative;z-index:1;text-shadow:0 1px 0 rgba(0,0,0,.18),0 3px 10px rgba(0,0,0,.22)}
+.cell:hover:not(.used) .ball{transform:translateY(-4px) scale(1.02);filter:brightness(1.06) saturate(1.06)}
+.cell:active:not(.used) .ball{transform:translateY(1px) scale(.96);filter:brightness(.96);transition-duration:.08s}
+.cell:focus-visible{outline:3px solid rgba(194,149,63,.8);outline-offset:3px}
+
+/* numbrid ei hüple */
+.pod .pts,.trow .pt,.timer .tnum,.cell .num,.cv-val,.seg button{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.btn,.icon-btn,.x-btn,.seg button,.cell .ball{transition-duration:.01s!important}}
 </style>
 </head>
 <body>
