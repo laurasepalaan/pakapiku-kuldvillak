@@ -450,6 +450,20 @@ button{cursor:pointer}
 #scr-rules .rules li::before{background:linear-gradient(180deg,#F1DC9A 0%,#C2953F 55%,#A87728 100%);color:#1C2747;
   box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -4px 8px -2px rgba(120,80,20,.35),0 4px 12px rgba(0,0,0,.35)}
 #scr-rules .btn.green{box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -14px 22px -10px rgba(140,230,215,.45),0 2px 3px rgba(0,0,0,.4),0 14px 30px -8px rgba(0,0,0,.55),0 0 40px -6px rgba(79,144,138,.45)}
+
+/* kuldne klaasnupp */
+.btn.goldglass{color:#2A1E10;text-shadow:0 1px 0 rgba(255,240,200,.6);
+  background:linear-gradient(180deg,#F6E3A6 0%,#DDB55E 38%,#B9862F 78%,#CFA14A 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.9),
+    inset 0 0 0 1px rgba(255,245,210,.35),
+    inset 0 -1px 1px rgba(255,235,180,.5),
+    inset 0 -14px 22px -10px rgba(255,240,190,.65),
+    0 2px 3px rgba(0,0,0,.35),
+    0 14px 30px -8px rgba(0,0,0,.5),
+    0 0 44px -6px rgba(221,181,94,.55)}
+.btn.goldglass::before{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.1) 75%,transparent)}
+.btn.goldglass::after{background:radial-gradient(ellipse at 50% 100%,rgba(255,246,210,.85),transparent 70%)}
 </style>
 </head>
 <body>
@@ -487,7 +501,7 @@ button{cursor:pointer}
       <li>Laual on peidus üks kuldne kaart ✨, mis annab topeltpunktid.</li>
       <li>Kui kõik kaardid on avatud, võidab kõige rohkem punkte kogunud võistkond.</li>
     </ol>
-    <div class="go"><button id="rulesGo" class="btn green big">Selge, alustame!</button></div>
+    <div class="go"><button id="rulesGo" class="btn goldglass big">Selge, alustame!</button></div>
   </div>
 </section>
 
