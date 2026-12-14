@@ -268,7 +268,7 @@ button{cursor:pointer}
 }
 
 /* Avaleht tumesinisel sametil */
-#scr-home{background:
+#scr-home,#scr-rules{background:
   radial-gradient(ellipse 60% 50% at 15% 10%,rgba(194,149,63,.22),transparent 70%),
   radial-gradient(ellipse 50% 45% at 90% 25%,rgba(31,76,82,.55),transparent 70%),
   radial-gradient(ellipse 55% 45% at 50% 105%,rgba(126,23,36,.45),transparent 70%),
@@ -441,6 +441,15 @@ button{cursor:pointer}
     0 30px 46px -18px color-mix(in srgb,var(--vc) 55%,transparent)}
 .cell:hover:not(.used) .ball .tint,.cell:focus-visible .ball .tint{opacity:1}
 .cell:hover:not(.used) .num,.cell:focus-visible .num{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.2),0 3px 10px rgba(0,0,0,.25)}
+
+/* reeglid tumesinisel sametil */
+#scr-rules .panel{background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.35)}
+#scr-rules .rules h2{background:linear-gradient(180deg,#F1DC9A 0%,#D8B565 45%,#B5832F 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(194,149,63,.3))}
+#scr-rules .rules li{color:#F3E9D2;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.08)}
+#scr-rules .rules li::before{background:linear-gradient(180deg,#F1DC9A 0%,#C2953F 55%,#A87728 100%);color:#1C2747;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -4px 8px -2px rgba(120,80,20,.35),0 4px 12px rgba(0,0,0,.35)}
+#scr-rules .btn.green{box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -14px 22px -10px rgba(140,230,215,.45),0 2px 3px rgba(0,0,0,.4),0 14px 30px -8px rgba(0,0,0,.55),0 0 40px -6px rgba(79,144,138,.45)}
 </style>
 </head>
 <body>
