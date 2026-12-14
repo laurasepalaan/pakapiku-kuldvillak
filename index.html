@@ -266,16 +266,31 @@ button{cursor:pointer}
   body{overflow:auto}
   .answers.two{grid-template-columns:1fr}
 }
+
+/* Avaleht tumesinisel sametil */
+#scr-home{background:
+  radial-gradient(ellipse 60% 50% at 15% 10%,rgba(194,149,63,.22),transparent 70%),
+  radial-gradient(ellipse 50% 45% at 90% 25%,rgba(31,76,82,.55),transparent 70%),
+  radial-gradient(ellipse 55% 45% at 50% 105%,rgba(126,23,36,.45),transparent 70%),
+  linear-gradient(160deg,#222E52 0%,#1C2747 50%,#141C36 100%)}
+#scr-home .title .t1{color:#E8D9B5}
+#scr-home .subtitle{color:rgba(232,217,181,.75)}
+#scr-home .title .t2{filter:drop-shadow(0 6px 24px rgba(194,149,63,.35))}
+#scr-home .panel{background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.35)}
+#scr-home .team-form h2{color:#F3E9D2}
+#scr-home .team-row input{background:#FBF6EC;color:#1C2238}
+#scr-home .x-btn{background:rgba(255,255,255,.12);color:rgba(243,233,210,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+#scr-home .x-btn:hover{color:#fff;background:rgba(126,23,36,.7)}
+#scr-home .btn.ghost{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25);color:rgba(243,233,210,.85)}
+#scr-home .btn.ghost:hover{color:#E9CD7E}
+#scr-home .btn.primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.4)}
+#scr-home .icon-btn{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 </style>
 </head>
 <body>
 
 <div class="bg" aria-hidden="true">
   <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="glow g4"></div>
-  <div class="orb" style="width:120px;height:120px;left:7vw;top:14vh"></div>
-  <div class="orb" style="width:64px;height:64px;left:20vw;top:66vh"></div>
-  <div class="orb" style="width:90px;height:90px;right:10vw;top:20vh"></div>
-  <div class="orb" style="width:160px;height:160px;right:6vw;bottom:10vh"></div>
 </div>
 
 <button id="muteBtn" class="icon-btn" title="Heli sisse/välja" aria-label="Heli sisse/välja">🔔</button>
@@ -284,12 +299,6 @@ button{cursor:pointer}
 <section id="scr-home" class="screen hidden">
   <button class="icon-btn gear" data-act="host" title="Mängujuhi vaade" aria-label="Mängujuhi vaade">⚙️</button>
   <div class="home-wrap">
-    <div class="ornament-row" aria-hidden="true">
-      <div class="orn" style="width:34px;height:34px;--oc:var(--c400)"></div>
-      <div class="orn" style="width:48px;height:48px;--oc:var(--c500)"></div>
-      <div class="orn" style="width:40px;height:40px;--oc:var(--c200)"></div>
-      <div class="orn" style="width:30px;height:30px;--oc:var(--c100)"></div>
-    </div>
     <h1 class="title"><span class="t1">Päkapiku</span><span class="t2">Kuldvillak</span></h1>
     <p class="subtitle">Pere jõulumälumäng</p>
     <div class="panel team-form">
@@ -529,8 +538,7 @@ function renderHome(){
   const box=$("#teamInputs"); box.innerHTML="";
   S.teamNames.forEach((n,i)=>{
     const row=document.createElement("div"); row.className="team-row";
-    row.innerHTML=`<span class="dot" style="background:${TEAM_DOT[i%8]}"></span>
-      <input value="${esc(n)}" placeholder="Võistkond ${i+1}" maxlength="28" aria-label="Võistkond ${i+1}">
+    row.innerHTML=`<input value="${esc(n)}" placeholder="Võistkond ${i+1}" maxlength="28" aria-label="Võistkond ${i+1}">
       <button class="x-btn" title="Eemalda" aria-label="Eemalda" ${S.teamNames.length<=MIN_TEAMS?"disabled":""}>×</button>`;
     const inp=row.querySelector("input");
     inp.oninput=()=>{S.teamNames[i]=inp.value; save();};
