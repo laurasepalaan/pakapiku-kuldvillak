@@ -411,6 +411,36 @@ button{cursor:pointer}
 .cell .ball{inset:4% 2%;border-radius:22px}
 .cell .ball::before{border-radius:19px 19px 40% 40% / 19px 19px 22px 22px}
 .cell.used{visibility:hidden}
+
+/* laua nupud: puhkeolekus läbipaistev klaaskuul, värv tuleb hiire all */
+.cell .ball{
+  background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.28) 55%,rgba(255,255,255,.5) 100%);
+  backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);
+  transition-property:transform,filter,box-shadow;transition-duration:.4s,.2s,.35s;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,1),
+    inset 0 0 0 1px rgba(255,255,255,.6),
+    inset 0 -1px 1px rgba(255,255,255,.6),
+    inset 0 -18px 30px -14px rgba(194,149,63,.22),
+    0 1px 2px rgba(60,40,20,.12),
+    0 10px 22px -8px rgba(60,40,20,.20),
+    0 24px 40px -18px rgba(60,40,20,.22)}
+.cell .ball .tint{position:absolute;inset:0;border-radius:inherit;z-index:-2;opacity:0;transition:opacity .3s ease;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--vc) 72%,white) 0%,var(--vc) 100%)}
+.cell[style*="c500"] .ball{background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.28) 55%,rgba(255,255,255,.5) 100%)}
+.cell[style*="c500"] .ball .tint{background:linear-gradient(115deg,#E9CD7E 0%,#C2953F 35%,#F1DC9A 55%,#B5832F 80%,#D8B565 100%)}
+.cell .num{color:#3A2A1F;text-shadow:0 1px 0 rgba(255,255,255,.8),0 2px 8px rgba(255,255,255,.5);transition:color .25s ease,text-shadow .25s ease}
+.cell:hover:not(.used) .ball,.cell:focus-visible .ball{
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.75),
+    inset 0 0 0 1px rgba(255,255,255,.18),
+    inset 0 -1px 1px rgba(255,255,255,.35),
+    inset 0 -18px 30px -14px rgba(255,255,255,.4),
+    0 2px 3px rgba(0,0,0,.18),
+    0 14px 26px -6px color-mix(in srgb,var(--vc) 55%,transparent),
+    0 30px 46px -18px color-mix(in srgb,var(--vc) 55%,transparent)}
+.cell:hover:not(.used) .ball .tint,.cell:focus-visible .ball .tint{opacity:1}
+.cell:hover:not(.used) .num,.cell:focus-visible .num{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.2),0 3px 10px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -711,7 +741,7 @@ function renderBoard(){
     btn.className="cell"+(used?" used":"");
     btn.style.setProperty("--vc",VCOL[r]);
     btn.setAttribute("aria-label",Q[c].name+" "+VALUES[r]+(used?" (avatud)":""));
-    btn.innerHTML=used?"":`<div class="ball"><span class="num">${VALUES[r]}</span></div>`;
+    btn.innerHTML=used?"":`<div class="ball"><span class="tint"></span><span class="num">${VALUES[r]}</span></div>`;
     if(!used) btn.onclick=()=>openCard(c,r);
     b.appendChild(btn);
   }
