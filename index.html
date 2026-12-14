@@ -405,6 +405,12 @@ button{cursor:pointer}
 /* numbrid ei hüple */
 .pod .pts,.trow .pt,.timer .tnum,.cell .num,.cv-val,.seg button{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.btn,.icon-btn,.x-btn,.seg button,.cell .ball{transition-duration:.01s!important}}
+
+/* laual pole kaartide all raami: nupud on otse ühtlasel taustal */
+.cell,.cell.used{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.cell .ball{inset:4% 2%;border-radius:22px}
+.cell .ball::before{border-radius:19px 19px 40% 40% / 19px 19px 22px 22px}
+.cell.used{visibility:hidden}
 </style>
 </head>
 <body>
