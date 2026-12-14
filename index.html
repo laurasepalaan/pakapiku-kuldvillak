@@ -464,6 +464,8 @@ button{cursor:pointer}
     0 0 44px -6px rgba(221,181,94,.55)}
 .btn.goldglass::before{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.1) 75%,transparent)}
 .btn.goldglass::after{background:radial-gradient(ellipse at 50% 100%,rgba(255,246,210,.85),transparent 70%)}
+.clue.emoji{font-size:clamp(64px,min(9vw,14vh),160px);letter-spacing:.12em;line-height:1.1;padding:1.5vh 0}
+.clue.small.emoji,.cardview.check.many .clue.small.emoji{font-size:clamp(36px,min(5vw,7vh),80px)}
 </style>
 </head>
 <body>
@@ -609,40 +611,40 @@ button{cursor:pointer}
    a = vastus laual, q = õige küsimus, alt = muud õiged sõnastused
    ========================================================= */
 const DEFAULT_CATS = [
-  {name:"Jõulupärimus", items:[
-    {a:"Põhjapõder, kelle punane helendav nina juhatas jõuluvana saani läbi udu.", q:"Kes on Rudolf?", alt:["Rudolph","Rudolf põhjapõder","punanina Rudolf"]},
-    {a:"Neli nädalat enne jõule, mil igal pühapäeval süüdatakse üks küünal rohkem.", q:"Mis on advent?", alt:["advendiaeg","advendid"]},
-    {a:"Igihaljas taim, mille all kohtunud kaks inimest peavad kombe kohaselt suudlema.", q:"Mis on puuvõõrik?", alt:["mistel","võõrik","harilik puuvõõrik","mistletoe"]},
-    {a:"Hommikumaa targad tõid Jeesuslapsele kingiks kulda, viirukit ja seda lõhnavat vaiku.", q:"Mis on mürr?", alt:["mirr","mürri"]},
-    {a:"Pühak, kelle säilmed viidi 1087. aastal Itaalia linna Barisse ja kellest sai alguse jõuluvana legend.", q:"Kes on püha Nikolaus?", alt:["Nikolaus","püha Nikolai","Nikolai","püha Nigulas","Nigulas","Nikolaos","Saint Nicholas"]}
+  {name:"Mis pakis on?", items:[
+    {a:"Kingitus, mille isa saab kolmandat aastat järjest ja mis on alati triibuline.", q:"Mis on sokid?", alt:["sokk","villased sokid","sokipaar","sokke"]},
+    {a:"Pehme pakk, mida vanaema on terve aasta kudunud ja mis sügeleb kaelas.", q:"Mis on sall?", alt:["villane sall","kaelasall","sallid"]},
+    {a:"Ümbrik, mis näeb välja nagu kingitus, aga tähendab tegelikult, et pead ise poodi minema.", q:"Mis on kinkekaart?", alt:["kinkekaardid","gift card","kinkekupong"]},
+    {a:"Kingitus, mis ei mahu ühtegi pakkepaberisse ja mida kaunistab ainult suur punane lehv.", q:"Mis on jalgratas?", alt:["ratas","rattad","jalgrattad"]},
+    {a:"Pakk, mille keegi kinkis sulle eelmisel aastal ja mille sa nüüd vaikselt kellelegi teisele edasi kingid.", q:"Mis on edasikingitud kingitus?", alt:["edasikingitus","edasikinkimine","edasi kingitud kingitus","regifting"]}
   ]},
-  {name:"Jõululaulud", items:[
-    {a:"Ingliskeelne jõululaul kuljustega saanisõidust, mille ära tunneb juba kahest esimesest sõnast.", q:"Mis on „Jingle Bells“?", alt:["Jingle Bell","Dzingel Bells"]},
-    {a:"Ansambli Wham! 1984. aasta hitt, kus laulja kinkis oma südame eelmistel jõuludel.", q:"Mis on „Last Christmas“?", alt:["Eelmised jõulud","Möödunud jõulud"]},
-    {a:"Saksa jõululaul puust, mille oksad on rohelised nii suvel kui ka talvel.", q:"Mis on „Oh kuusepuu“?", alt:["O kuusepuu","Oi kuusepuu","Kuusepuu","O Tannenbaum","Tannenbaum"]},
-    {a:"Austria jõululaul, mis kõlas esimest korda 1818. aasta jõululaupäeval Oberndorfi kirikus.", q:"Mis on „Püha öö“?", alt:["Püha öö, õnnistud öö","Stille Nacht","Silent Night","Vaikne öö"]},
-    {a:"Ukraina rahvaviisil laul pääsukesest, mida inglise keeles tuntakse nime all „Carol of the Bells“.", q:"Mis on „Štšedrik“?", alt:["Shchedryk","Štšedrõk","Schedryk","Shchedrik"]}
+  {name:"Emoji-filmid", items:[
+    {a:"🏠 👦 😱 🎄", q:"Mis on „Üksinda kodus“?", alt:["Üksi kodus","Kodus üksi","Home Alone"]},
+    {a:"💚 😠 🎁 🏔️", q:"Mis on „Grinch“?", alt:["Grinch","Kuidas Grinch jõulud varastas","Grinch varastas jõulud"]},
+    {a:"🧝 🎅 🗽 🍝", q:"Mis on „Päkapikk“?", alt:["Elf","Haldjas"]},
+    {a:"❄️ 👸 ⛄ 🏰", q:"Mis on „Lumekuninganna ja igavene talv“?", alt:["Lumekuninganna","Frozen","Jääkuninganna"]},
+    {a:"👻 👻 👻 💰 👴 🕯️", q:"Mis on „Jõululaul“?", alt:["A Christmas Carol","Christmas Carol","Scrooge","Jõulujutt"]}
   ]},
-  {name:"Jõulufilmid", items:[
-    {a:"Film, kus jõuludeks kogemata üksi koju jäänud poiss Kevin kaitseb maja kahe varga eest.", q:"Mis on „Üksinda kodus“?", alt:["Üksi kodus","Kodus üksi","Home Alone"]},
-    {a:"Roheline karvane tegelane, kes elab mäe otsas ja tahab all oru küla jõulud ära varastada.", q:"Kes on Grinch?", alt:["Grinch","Grintš","Grinč"]},
-    {a:"Film, kus põhjanabal päkapikkude seas üles kasvanud Buddy sõidab New Yorki oma isa otsima.", q:"Mis on „Päkapikk“?", alt:["Elf","Haldjas"]},
-    {a:"Charles Dickensi jutustus ihnsast Ebenezer Scrooge’ist, keda jõuluööl külastavad vaimud.", q:"Mis on „Jõululaul“?", alt:["A Christmas Carol","Christmas Carol","Jõulujutt"]},
-    {a:"1946. aasta film, kus ingel Clarence näitab George Baileyle, milline oleks maailm ilma temata.", q:"Mis on „Imeline elu“?", alt:["See on imeline elu","It's a Wonderful Life","Elu on imeline"]}
+  {name:"Jõululaua saladused", items:[
+    {a:"Toit, millest kõik ütlevad, et rohkem ei jaksa, aga 26. detsembril on see ikka otsas.", q:"Mis on verivorst?", alt:["verivorstid"]},
+    {a:"Hapu ja haisev, täidab terve maja lõhnaga ning ilma selleta pole verivorst päris.", q:"Mis on hapukapsas?", alt:["hapukapsad","kapsas","mulgikapsad"]},
+    {a:"Punane hoidis, mida pannakse verivorsti kõrvale ja millest lapsed võtavad alati liiga palju.", q:"Mis on pohlamoos?", alt:["pohlad","pohlamoosi","jõhvikamoos"]},
+    {a:"Kaneeli ja ingveri lõhnaga küpsis, mille toorest tainast süüakse rohkem kui valmis küpsiseid.", q:"Mis on piparkook?", alt:["piparkoogid","piparkoogitainas","piparkoogitaigen"]},
+    {a:"Värisev želee, mille sees on liha, ja keegi ei tunnista kunagi, et ta seda viimase tüki sõi.", q:"Mis on sült?", alt:["süld","sülti","sült"]}
   ]},
-  {name:"Eesti jõulud", items:[
-    {a:"Traditsiooniline jõulutoit, mis tehakse verest ja tangudest ning küpsetatakse ahjus krõbedaks.", q:"Mis on verivorst?", alt:["verivorstid"]},
-    {a:"Väikesed abilised, kes detsembris aknalauale pandud sussi sisse kommi toovad.", q:"Kes on päkapikud?", alt:["päkapikk","päkapikk"]},
-    {a:"Pühade ajaks välja kuulutatav aeg, mil tülid ja vaidlused peavad vaikima.", q:"Mis on jõulurahu?", alt:["jõulu rahu"]},
-    {a:"Õlgedest või pilliroost valmistatud kaunistus, mis riputati jõuluajaks tuppa lae alla.", q:"Mis on jõulukroon?", alt:["õlgkroon","õlekroon","laekroon","himmeli"]},
-    {a:"Rahvakalendri tähtpäev 21. detsembril, millega vanasti algas talurahva jõuluaeg.", q:"Mis on toomapäev?", alt:["tooma päev","toomasepäev","toomase päev"]}
+  {name:"Pere jõuluklassika", items:[
+    {a:"Asi, mida keegi 24. detsembril kell viis üles ei leia, kuigi see oli eelmisel aastal kindlasti siin.", q:"Mis on kleeplint?", alt:["teip","kleepteip","skotš","kleepekas"]},
+    {a:"Eelmisel aastal hoolikalt kokku pandud, aga nüüd jälle üks suur sõlm, milles põleb pool pirne.", q:"Mis on jõulutuled?", alt:["tulukesed","valguskett","tuled","jõulutulede kett"]},
+    {a:"Need ilmuvad põrandale juba kolmandal päeval ja leiad neid sokkidest veel märtsis.", q:"Mis on kuuseokkad?", alt:["okkad","okas","kuuseokas","okkaid"]},
+    {a:"See, mida jõuluvana nõuab, enne kui ta paki kätte annab.", q:"Mis on salm?", alt:["luuletus","jõulusalm","laul","jõululuuletus"]},
+    {a:"Kõige kauem kestev jõulutraditsioon: see, mida süüakse külmkapist veel 3. jaanuaril.", q:"Mis on ülejäägid?", alt:["jäägid","toidujäägid","jõuluülejäägid","jõulutoidu jäägid"]}
   ]},
   {name:"Jõulud maailmas", items:[
-    {a:"Riik, kus Rovaniemi lähedal polaarjoonel asub jõuluvana küla.", q:"Mis on Soome?", alt:["Soomemaa","Finland","Suomi"]},
-    {a:"Alpimaade sarvedega karvane kuju, kes käib koos püha Nikolausega ulakaid lapsi hirmutamas.", q:"Kes on Krampus?", alt:["Krampused"]},
-    {a:"Riik, kus paljud pered söövad jõuludel traditsiooniliselt kiirtoidukohast ostetud praetud kana.", q:"Mis on Jaapan?", alt:["Japan","Nippon"]},
-    {a:"Riik, kus lastele käivad jõulude eel kingitusi toomas 13 vallatut jõulupoissi.", q:"Mis on Island?", alt:["Iceland","Jäämaa"]},
-    {a:"Itaalia pärimuse vana naine luuavarrel, kes 6. jaanuari ööl toob headele lastele kingitusi ja pahadele sütt.", q:"Kes on Befana?", alt:["La Befana","Befaana"]}
+    {a:"Riik, kus jõuluvanal on oma küla ja postkontor ning kuhu lapsed üle maailma kirju saadavad.", q:"Mis on Soome?", alt:["Soomemaa","Finland","Suomi"]},
+    {a:"Riik, kus paljud pered tellivad jõuluõhtuks kiirtoidukohast praekana.", q:"Mis on Jaapan?", alt:["Japan","Nippon"]},
+    {a:"Alpimaade karvane sarvedega kuju, kes käib jõuluajal ulakaid lapsi hirmutamas.", q:"Kes on Krampus?", alt:["Krampused"]},
+    {a:"Riik, kus 13 vallatut jõulupoissi toovad headele lastele kingitusi ja pahadele kingasse mädanenud kartuli.", q:"Mis on Island?", alt:["Iceland","Jäämaa"]},
+    {a:"Kataloonia naeratav puupakk, keda lapsed kepiga taovad, kuni ta neile maiustused välja kakab.", q:"Mis on Caga Tió?", alt:["Tió","Tió de Nadal","Caga Tio","Tio de Nadal"]}
   ]}
 ];
 
@@ -653,7 +655,7 @@ const DEFAULT_NAMES=["Päkapikud","Põhjapõdrad","Lumehelbed","Piparkoogid","J�
 const MIN_TEAMS=2, MAX_TEAMS=8;
 const PIN="0936";
 const TIMER_SECONDS=30;
-const LS={state:"pk_state_v1",q:"pk_questions_v1",pin:"pk_pin_ok",mute:"pk_mute"};
+const LS={state:"pk_state_v1",q:"pk_questions_v2",pin:"pk_pin_ok",mute:"pk_mute"};
 
 /* ---------- Abifunktsioonid ---------- */
 const $=s=>document.querySelector(s);
@@ -820,13 +822,14 @@ function answerRowHTML(i){
   if(cur.done[i]) return `<div class="arow" data-i="${i}"><span class="tn" title="${esc(t.name)}">${esc(t.name)}</span><span class="given">✓ Vastus antud</span><button class="btn sm" data-edit="${i}">Muuda</button></div>`;
   return `<div class="arow" data-i="${i}"><span class="tn" title="${esc(t.name)}">${esc(t.name)}</span><input placeholder="Mis on...?" value="${esc(cur.answers[i])}" data-in="${i}" autocomplete="off"><button class="btn sm green" data-ready="${i}">Valmis</button></div>`;
 }
+const isEmoji=t=>!/[A-Za-zÀ-ž0-9]/.test(t||"");
 function doneCount(){ return cur.done.filter(Boolean).length; }
 function renderCard(){
   const v=$("#cardView"), it=Q[cur.c].items[cur.r], n=S.teams.length;
   v.classList.toggle("check",cur.phase==="check"); v.classList.toggle("many",n>4);
   if(cur.phase==="answer"){
     v.innerHTML = headHTML()+
-      `<div class="clue">${esc(it.a)}</div>`+
+      `<div class="clue${isEmoji(it.a)?" emoji":""}">${esc(it.a)}</div>`+
       (cur.hint?`<div class="hint">💡 Vasta küsimusega: Mis on...? või Kes on...?</div>`:"")+
       `<div class="answers${n>4?" two":""}">${S.teams.map((_,i)=>answerRowHTML(i)).join("")}</div>
       <div class="cv-foot">
@@ -839,7 +842,7 @@ function renderCard(){
     bindAnswerRows(); updateRevealBtn(); updateTimer();
   } else {
     v.innerHTML = headHTML()+
-      `<div class="clue small">${esc(it.a)}</div>
+      `<div class="clue small${isEmoji(it.a)?" emoji":""}">${esc(it.a)}</div>
       <div class="solution">${esc(it.q)}</div>
       <div class="answers${n>4?" two":""}">${S.teams.map((t,i)=>checkRowHTML(i)).join("")}</div>
       <div class="cv-foot"><span></span><div class="right"><button class="btn green big" data-act="confirm">Kinnita punktid</button></div></div>`;
