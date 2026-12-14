@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Päkapiku Kuldvillak</title>
+<style>
+:root{
+  --bg:#FBF7EF;
+  --ink:#2B2320;
+  --muted:#857A70;
+  --line:#EDE4D6;
+  --gold:#C8962E;
+  --gold-soft:#F3E4C2;
+  --ruby:#B8323F;
+  --emerald:#1F7A55;
+  --navy:#24395F;
+  --card:#FFFFFF;
+  --shadow:0 10px 30px rgba(90,60,20,.10), 0 2px 6px rgba(90,60,20,.06);
+  --shadow-lg:0 24px 60px rgba(90,60,20,.18), 0 4px 12px rgba(90,60,20,.08);
+  --radius:24px;
+  --c100:#2F5FAE; --c200:#1F8A5C; --c300:#7B4DB3; --c400:#C4384B; --c500:#C8902A;
+  --font:ui-rounded,"SF Pro Rounded","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Nunito,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:var(--font);color:var(--ink);background:var(--bg);
+  -webkit-font-smoothing:antialiased;overflow:hidden;
+}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* ---------- Taust: pehmed kumad ja klaaspallid ---------- */
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35}
+.bg .g1{width:46vw;height:46vw;left:-14vw;top:-16vw;background:#F1D9A6}
+.bg .g2{width:36vw;height:36vw;right:-10vw;top:10vh;background:#CFE6D8}
+.bg .g3{width:40vw;height:40vw;left:30vw;bottom:-26vw;background:#F2C9C4}
+.bg .g4{width:26vw;height:26vw;right:4vw;bottom:-8vw;background:#C9D4EA}
+.bg .bubble{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.25) 22%,rgba(255,255,255,.05) 60%,rgba(200,150,46,.10) 100%);
+  border:1px solid rgba(200,150,46,.35);
+  box-shadow:inset -6px -10px 24px rgba(200,150,46,.12),0 8px 24px rgba(120,90,40,.06);
+}
+.bg .sparkles{position:absolute;inset:0;opacity:.55;
+  background-image:
+    radial-gradient(circle,rgba(200,150,46,.7) 1px,transparent 1.6px),
+    radial-gradient(circle,rgba(200,150,46,.45) 1px,transparent 1.6px);
+  background-size:140px 140px,90px 90px;background-position:0 0,45px 60px;
+  mask-image:radial-gradient(ellipse at center,transparent 35%,#000 85%);
+  -webkit-mask-image:radial-gradient(ellipse at center,transparent 35%,#000 85%);
+}
+
+.screen{position:relative;z-index:1;height:100vh;width:100vw}
+
+/* ---------- Nupud ---------- */
+.btn{
+  border:none;border-radius:999px;padding:.7em 1.4em;font-size:clamp(15px,1.25vw,20px);font-weight:650;
+  background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.02),0 2px 8px rgba(90,60,20,.10);
+  transition:transform .12s ease,box-shadow .15s ease,background .15s ease,opacity .15s;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(90,60,20,.14)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.primary{background:linear-gradient(180deg,#C93A47,#A92935);color:#fff;box-shadow:0 8px 22px rgba(169,41,53,.30)}
+.btn.green{background:linear-gradient(180deg,#24895F,#1B6E4B);color:#fff;box-shadow:0 8px 22px rgba(27,110,75,.28)}
+.btn.gold{background:linear-gradient(180deg,#D9AA45,#BB8822);color:#fff;box-shadow:0 8px 22px rgba(187,136,34,.30)}
+.btn.ghost{background:transparent;box-shadow:none;border:2px dashed #DCCDB5;color:var(--muted)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.big{font-size:clamp(20px,2vw,30px);padding:.75em 2.2em}
+.btn.sm{font-size:clamp(13px,1vw,16px);padding:.55em 1.05em}
+.icon-btn{
+  width:52px;height:52px;border-radius:50%;border:none;background:rgba(255,255,255,.9);
+  box-shadow:var(--shadow);font-size:22px;display:grid;place-items:center;
+}
+.icon-btn:hover{transform:scale(1.06)}
+#muteBtn{position:fixed;right:18px;bottom:18px;z-index:40}
+
+/* ---------- Avaleht ---------- */
+#scr-home{display:flex;align-items:center;justify-content:center;overflow:auto}
+#scr-home .gear{position:absolute;top:18px;right:18px}
+.home-wrap{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.6vh,32px);padding:4vh 20px;max-width:760px;width:100%}
+.title{margin:0;text-align:center;line-height:.95;letter-spacing:-.02em}
+.title .t1{display:block;font-size:clamp(26px,3.4vw,48px);font-weight:600;color:var(--emerald);letter-spacing:.02em}
+.title .t2{display:block;font-size:clamp(56px,9vw,132px);font-weight:800;
+  background:linear-gradient(180deg,#E0B154 0%,#C08A22 55%,#9C6B12 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 16px rgba(192,138,34,.25))}
+.subtitle{margin:-6px 0 0;color:var(--muted);font-size:clamp(16px,1.5vw,22px)}
+.ornament-row{display:flex;gap:18px;align-items:flex-end;margin-bottom:-6px}
+.orn{position:relative;border-radius:50%;box-shadow:inset -6px -8px 14px rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.12)}
+.orn::before{content:"";position:absolute;left:50%;top:-9%;width:22%;height:14%;transform:translateX(-50%);background:linear-gradient(#E8C46A,#B88A2A);border-radius:3px}
+.orn::after{content:"";position:absolute;left:22%;top:16%;width:28%;height:22%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1px)}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,2.4vw,32px)}
+.team-form{width:100%}
+.team-form h2{margin:0 0 14px;font-size:clamp(18px,1.6vw,24px);font-weight:700}
+.team-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.team-row .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.team-row input{
+  flex:1;border:1.5px solid var(--line);border-radius:16px;padding:.7em 1em;font-size:clamp(17px,1.5vw,22px);
+  background:#FFFDF9;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.team-row input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,150,46,.15)}
+.x-btn{width:40px;height:40px;border-radius:50%;border:none;background:#F5EEE3;color:var(--muted);font-size:22px;line-height:1}
+.x-btn:hover{background:#F2DCD8;color:var(--ruby)}
+.x-btn:disabled{visibility:hidden}
+
+/* ---------- Reeglid ---------- */
+#scr-rules{display:flex;align-items:center;justify-content:center;overflow:auto}
+.rules{max-width:1100px;width:calc(100% - 40px);padding:clamp(24px,3.5vw,52px)}
+.rules h2{margin:0 0 2vh;font-size:clamp(32px,4vw,60px);font-weight:800;color:var(--emerald);text-align:center}
+.rules ol{margin:0;padding:0;list-style:none;counter-reset:r;display:flex;flex-direction:column;gap:clamp(10px,1.6vh,20px)}
+.rules li{counter-increment:r;display:flex;gap:18px;align-items:flex-start;font-size:clamp(20px,2.15vw,34px);line-height:1.3}
+.rules li::before{content:counter(r);flex:none;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,#E0B154,#BB8822);color:#fff;font-weight:800;font-size:.85em;box-shadow:inset -3px -4px 8px rgba(0,0,0,.15)}
+.rules .go{display:flex;justify-content:center;margin-top:3vh}
+
+/* ---------- Mängulaud ---------- */
+#scr-board{display:grid;grid-template-rows:auto 1fr auto;gap:1.4vh;padding:1.6vh 1.6vw 1.8vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
+.brand{display:flex;align-items:baseline;gap:14px;min-width:0}
+.brand h1{margin:0;font-size:clamp(22px,2.4vw,40px);font-weight:800;white-space:nowrap;
+  background:linear-gradient(180deg,#D8A845,#A9771A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.turn{font-size:clamp(13px,1.15vw,19px);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.turn b{color:var(--ink)}
+.topbar nav{display:flex;gap:8px;flex-wrap:nowrap}
+.topbar nav .btn{padding:.55em 1em}
+.board{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto repeat(5,1fr);gap:1.2vh 1.1vw;min-height:0}
+.cat{
+  background:var(--card);border-radius:20px;box-shadow:var(--shadow);text-align:center;
+  padding:1.3vh .6vw;font-weight:800;font-size:clamp(15px,1.55vw,28px);line-height:1.1;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;min-height:6.5vh;border-bottom:4px solid var(--gold-soft)}
+.cell{
+  container-type:size;position:relative;border:none;border-radius:22px;background:var(--card);box-shadow:var(--shadow);
+  display:grid;place-items:center;padding:0;min-height:0;transition:transform .15s ease,box-shadow .2s ease}
+.cell:hover:not(.used){transform:translateY(-3px) scale(1.015);box-shadow:var(--shadow-lg)}
+.cell .ball{
+  position:relative;height:78cqh;max-width:70cqw;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55) 0 10%,rgba(255,255,255,0) 38%),var(--vc);
+  box-shadow:inset -8px -10px 18px rgba(0,0,0,.20),inset 6px 8px 14px rgba(255,255,255,.18),0 8px 18px color-mix(in srgb,var(--vc) 35%,transparent)}
+.cell .ball::before{content:"";position:absolute;top:-7%;left:50%;width:20%;height:10%;transform:translateX(-50%);border-radius:3px 3px 2px 2px;background:linear-gradient(#ECCB78,#B98A2C)}
+.cell .num{color:#fff;font-weight:800;font-size:min(30cqh,22cqw);letter-spacing:-.02em;text-shadow:0 2px 6px rgba(0,0,0,.18)}
+.cell.used{background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 2px rgba(237,228,214,.8);cursor:default}
+.cell.used .ball{display:none}
+.podium{display:flex;align-items:stretch;justify-content:center;gap:1.2vw}
+.pod{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:1.1vh 1.6vw;display:flex;align-items:center;gap:14px;min-width:0;max-width:30vw}
+.pod .medal{font-size:clamp(26px,2.6vw,42px);line-height:1}
+.pod .place{font-weight:800;color:var(--muted);font-size:clamp(16px,1.4vw,22px)}
+.pod .nm{font-weight:700;font-size:clamp(17px,1.6vw,26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .pts{font-weight:800;font-size:clamp(20px,2vw,32px);color:var(--emerald);margin-left:auto;padding-left:10px}
+.pod .pts.neg{color:var(--ruby)}
+.pod.first{box-shadow:0 0 0 3px var(--gold-soft),var(--shadow)}
+.podium .btn{align-self:center}
+
+/* ---------- Ülekatted ---------- */
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  background:rgba(251,247,239,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.sheet{background:var(--card);border-radius:30px;box-shadow:var(--shadow-lg);animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
+
+/* Kaart */
+.cardview{width:min(1200px,96vw);max-height:96vh;overflow:auto;padding:clamp(16px,2.4vh,30px) clamp(18px,2.6vw,40px);display:flex;flex-direction:column;gap:clamp(8px,1.5vh,18px)}
+.cv-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cv-cat{font-size:clamp(18px,1.9vw,30px);font-weight:800}
+.cv-val{display:inline-block;margin-left:12px;padding:.15em .7em;border-radius:999px;color:#fff;font-weight:800;background:var(--vc)}
+.timer{position:relative;width:clamp(56px,6.5vh,80px);height:clamp(56px,6.5vh,80px);flex:none}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:7}
+.timer .tbg{stroke:#F1E9DC}
+.timer .tfg{stroke:var(--emerald);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .2s}
+.timer .tnum{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:clamp(20px,2.6vh,30px)}
+.timer.warn .tfg{stroke:var(--ruby)}
+.timer.warn .tnum{color:var(--ruby);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.golden-tag{align-self:center;padding:.45em 1.2em;border-radius:999px;font-weight:800;font-size:clamp(18px,2vw,30px);color:#7A5410;
+  background:linear-gradient(90deg,#F7E2A8,#EBC36A,#F7E2A8);background-size:200% 100%;animation:shine 2.5s linear infinite;box-shadow:0 6px 18px rgba(200,150,46,.35)}
+@keyframes shine{to{background-position:-200% 0}}
+.clue{text-align:center;font-weight:750;line-height:1.2;font-size:clamp(26px,min(3.6vw,5.4vh),62px);padding:1vh 2vw;text-wrap:balance}
+.clue.small{font-size:clamp(18px,min(2.2vw,3.2vh),34px);color:var(--muted);font-weight:650}
+.hint{text-align:center;font-size:clamp(16px,1.6vw,24px);color:#7A5410;background:#FBF1DA;border-radius:16px;padding:.5em 1em;align-self:center}
+.solution{text-align:center;font-weight:800;font-size:clamp(28px,min(4vw,6vh),68px);color:var(--emerald);
+  background:#EEF7F1;border-radius:22px;padding:.35em .8em;align-self:center;animation:pop .3s ease}
+.answers{display:grid;gap:clamp(6px,1vh,12px) 18px}
+.answers.two{grid-template-columns:1fr 1fr}
+.arow{display:flex;align-items:center;gap:12px;background:#FFFCF6;border:1.5px solid var(--line);border-radius:18px;padding:clamp(6px,.9vh,12px) 14px;min-width:0}
+.arow .tn{font-weight:800;font-size:clamp(16px,1.5vw,24px);width:clamp(110px,14vw,220px);flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arow input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:14px;padding:.55em .9em;font-size:clamp(16px,1.5vw,24px);background:#fff;outline:none}
+.arow input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,150,46,.15)}
+.arow .given{flex:1;font-weight:700;color:var(--emerald);font-size:clamp(16px,1.5vw,24px)}
+.arow .ans{flex:1;min-width:0;font-size:clamp(16px,1.5vw,24px)}
+.arow .ans .note{display:block;font-size:.72em;color:#9A6A12;margin-top:2px}
+.arow .ans .empty{color:var(--muted);font-style:italic;white-space:nowrap}
+.answers.two .arow{gap:8px;padding-left:12px;padding-right:10px}
+.answers.two .arow .tn{width:clamp(110px,11.5vw,200px)}
+.answers.two .seg button{padding:.4em .55em;font-size:clamp(13px,1.05vw,18px)}
+.answers.two .arow .ans{font-size:clamp(14px,1.25vw,20px)}
+.cardview.check.many .golden-tag{font-size:clamp(14px,1.4vw,20px);padding:.3em 1em}
+.cardview.check.many .solution{font-size:clamp(24px,min(3.2vw,5vh),52px);padding:.2em .7em}
+.cardview.check.many .clue.small{font-size:clamp(15px,min(1.7vw,2.6vh),26px);padding:0 2vw}
+.seg{display:flex;gap:6px;flex:none}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:.45em .8em;font-weight:800;font-size:clamp(14px,1.25vw,20px);color:var(--muted)}
+.seg button.on.plus{background:#1F8A5C;border-color:#1F8A5C;color:#fff}
+.seg button.on.minus{background:#C4384B;border-color:#C4384B;color:#fff}
+.seg button.on.zero{background:#3B3330;border-color:#3B3330;color:#fff}
+.cv-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cv-foot .right{display:flex;gap:10px;flex-wrap:wrap}
+.timeup{color:var(--ruby);font-weight:800;font-size:clamp(16px,1.5vw,22px)}
+
+/* Tabel */
+.tableview{width:min(1000px,94vw);max-height:92vh;overflow:auto;padding:clamp(20px,3vw,40px)}
+.tableview h2{margin:0 0 18px;text-align:center;font-size:clamp(26px,3vw,44px);color:var(--emerald)}
+.trows{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.trows.one{grid-template-columns:1fr}
+.trow{display:flex;align-items:center;gap:14px;padding:.7em 1em;border-radius:16px;background:#FFFCF6;border:1.5px solid var(--line);font-size:clamp(17px,1.7vw,26px)}
+.trow .rk{font-weight:800;color:var(--muted);width:2.6em}
+.trow .nm{font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow .pt{font-weight:800;color:var(--emerald)}
+.trow .pt.neg{color:var(--ruby)}
+.center{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+
+/* PIN ja kinnitus */
+.small-sheet{width:min(440px,92vw);padding:30px;text-align:center}
+.small-sheet h3{margin:0 0 16px;font-size:26px}
+.small-sheet p{color:var(--muted);font-size:18px;margin:0 0 16px}
+.pin-input{width:100%;text-align:center;font-size:34px;letter-spacing:.4em;padding:.4em;border:1.5px solid var(--line);border-radius:16px;outline:none}
+.pin-input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,150,46,.15)}
+.pin-err{color:var(--ruby);font-weight:700;min-height:1.4em;margin:10px 0 4px;font-size:17px}
+
+/* Lõpp */
+#scr-end{display:flex;align-items:center;justify-content:center;overflow:auto}
+.end{display:flex;flex-direction:column;align-items:center;gap:2vh;padding:3vh 20px;max-width:900px;width:100%;text-align:center}
+.end .over{font-size:clamp(26px,3vw,46px);font-weight:700;color:var(--muted);margin:0}
+.end .winner{font-size:clamp(46px,7.5vw,120px);font-weight:800;line-height:1;margin:0;
+  background:linear-gradient(180deg,#E0B154,#A9771A);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 16px rgba(192,138,34,.25))}
+.end .wpts{font-size:clamp(22px,2.4vw,36px);font-weight:800;color:var(--emerald)}
+.end .top8{width:100%;max-width:640px;display:grid;grid-template-columns:1fr;gap:8px;text-align:left}
+.end .top8.two{max-width:900px;grid-template-columns:1fr 1fr;padding:16px}
+.end .top8.two .trow{padding:.5em .9em}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+
+/* Mängujuht ja muutmine */
+.page{height:100vh;overflow:auto;padding:24px clamp(14px,3vw,40px) 90px}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1100px;margin:0 auto 18px}
+.page-head h2{margin:0;font-size:clamp(24px,3vw,38px)}
+.page-head .acts{display:flex;gap:8px;flex-wrap:wrap}
+.host-cat{max-width:1100px;margin:0 auto 18px}
+.host-cat h3{margin:0 0 10px;font-size:22px;color:var(--emerald)}
+.host-item{display:grid;grid-template-columns:70px 1fr;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.host-item:first-of-type{border-top:none}
+.host-item .v{grid-row:span 2;font-weight:800;color:#fff;border-radius:12px;display:grid;place-items:center;height:42px;background:var(--vc)}
+.host-item .a{font-size:17px;color:var(--muted)}
+.host-item .q{font-size:20px;font-weight:800}
+.host-item .alts{font-size:14px;color:var(--muted)}
+.host-item.used .q::after{content:" ✓ avatud";font-size:13px;color:var(--muted);font-weight:600}
+.badge-gold{display:inline-block;font-size:13px;font-weight:800;color:#7A5410;background:#F7E2A8;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.ed-cat{max-width:1100px;margin:0 auto 18px}
+.ed-cat .catname{width:100%;font-size:22px;font-weight:800;border:1.5px solid var(--line);border-radius:14px;padding:.45em .8em;margin-bottom:10px;outline:none;color:var(--emerald)}
+.ed-row{display:grid;grid-template-columns:64px 1.4fr 1fr 1fr;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.ed-row .v{font-weight:800;color:#fff;border-radius:12px;display:grid;place-items:center;height:42px;background:var(--vc)}
+.ed-row textarea,.ed-row input,.ed-cat .catname:focus{font-size:16px}
+.ed-row textarea,.ed-row input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.5em .7em;outline:none;resize:vertical;font-family:inherit;background:#FFFDF9}
+.ed-row textarea:focus,.ed-row input:focus,.ed-cat .catname:focus{border-color:var(--gold)}
+.ed-labels{display:grid;grid-template-columns:64px 1.4fr 1fr 1fr;gap:10px;font-size:13px;font-weight:700;color:var(--muted);max-width:1100px;margin:0 auto 6px}
+.saved-msg{color:var(--emerald);font-weight:700}
+@media (max-width:760px){
+  .ed-row,.ed-labels{grid-template-columns:1fr}
+  .ed-row .v{width:64px}
+  .ed-labels{display:none}
+  body{overflow:auto}
+  .answers.two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="glow g4"></div>
+  <div class="sparkles"></div>
+  <div class="bubble" style="width:150px;height:150px;left:6vw;top:12vh"></div>
+  <div class="bubble" style="width:70px;height:70px;left:18vw;top:62vh"></div>
+  <div class="bubble" style="width:110px;height:110px;right:9vw;top:18vh"></div>
+  <div class="bubble" style="width:54px;height:54px;right:22vw;top:8vh"></div>
+  <div class="bubble" style="width:190px;height:190px;right:5vw;bottom:8vh"></div>
+  <div class="bubble" style="width:84px;height:84px;left:40vw;bottom:5vh"></div>
+  <div class="bubble" style="width:40px;height:40px;left:30vw;top:6vh"></div>
+</div>
+
+<button id="muteBtn" class="icon-btn" title="Heli sisse/välja" aria-label="Heli sisse/välja">🔔</button>
+
+<!-- 1. Avaleht -->
+<section id="scr-home" class="screen hidden">
+  <button class="icon-btn gear" data-act="host" title="Mängujuhi vaade" aria-label="Mängujuhi vaade">⚙️</button>
+  <div class="home-wrap">
+    <div class="ornament-row" aria-hidden="true">
+      <div class="orn" style="width:34px;height:34px;background:var(--c400)"></div>
+      <div class="orn" style="width:48px;height:48px;background:var(--c500)"></div>
+      <div class="orn" style="width:40px;height:40px;background:var(--c200)"></div>
+      <div class="orn" style="width:30px;height:30px;background:var(--c100)"></div>
+    </div>
+    <h1 class="title"><span class="t1">Päkapiku</span><span class="t2">Kuldvillak</span></h1>
+    <p class="subtitle">Pere jõulumälumäng</p>
+    <div class="panel team-form">
+      <h2>Võistkonnad</h2>
+      <div id="teamInputs"></div>
+      <button id="addTeam" class="btn ghost" style="width:100%">+ Lisa võistkond</button>
+    </div>
+    <button id="startBtn" class="btn primary big">Alusta mängu</button>
+  </div>
+</section>
+
+<!-- 2. Reeglid -->
+<section id="scr-rules" class="screen hidden">
+  <div class="panel rules">
+    <h2>Mängureeglid</h2>
+    <ol>
+      <li>Laual on vastused. Vasta küsimusega: „Mis on…?“ või „Kes on…?“</li>
+      <li>Võistkonnad valivad kordamööda kategooria ja väärtuse.</li>
+      <li>Iga võistkond kirjutab oma vastuse ja vajutab „Valmis“. Õige küsimus avaneb, kui kõik on vastanud.</li>
+      <li>Õige vastus annab punktid, vale võtab need maha, vastamata jätmine annab 0.</li>
+      <li>Laual on peidus üks kuldne kaart ✨, mis annab topeltpunktid.</li>
+      <li>Kui kõik kaardid on avatud, võidab kõige rohkem punkte kogunud võistkond.</li>
+    </ol>
+    <div class="go"><button id="rulesGo" class="btn green big">Selge, alustame!</button></div>
+  </div>
+</section>
+
+<!-- 3. Mängulaud -->
+<section id="scr-board" class="screen hidden">
+  <header class="topbar">
+    <div class="brand"><h1>Päkapiku Kuldvillak</h1><span class="turn" id="turnInfo"></span></div>
+    <nav>
+      <button class="icon-btn" style="width:44px;height:44px;font-size:19px" data-act="host" title="Mängujuhi vaade" aria-label="Mängujuhi vaade">⚙️</button>
+      <button class="btn sm" data-act="table">Tulemused</button>
+      <button class="btn sm" data-act="rules">Reeglid</button>
+      <button class="btn sm" id="undoBtn" data-act="undo">↶ Võta tagasi</button>
+      <button class="btn sm" data-act="newgame">Uus mäng</button>
+    </nav>
+  </header>
+  <main class="board" id="board"></main>
+  <footer class="podium" id="podium"></footer>
+</section>
+
+<!-- 7. Lõpp -->
+<section id="scr-end" class="screen hidden">
+  <div class="end">
+    <p class="over">Mäng läbi! Võitis</p>
+    <h2 class="winner" id="winnerName"></h2>
+    <div class="wpts" id="winnerPts"></div>
+    <div class="panel top8" id="top8"></div>
+    <div class="center" style="margin-top:6px">
+      <button class="btn" data-act="viewboard">Vaata lauda</button>
+      <button class="btn primary" data-act="newgame-direct">Uus mäng</button>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Mängujuhi leht -->
+<section id="scr-host" class="screen hidden">
+  <div class="page">
+    <div class="page-head">
+      <h2>🎅 Mängujuhi vaade</h2>
+      <div class="acts">
+        <button class="btn sm" data-act="editor">✏️ Muuda küsimusi</button>
+        <button class="btn sm green" data-act="back-game">Tagasi mängu</button>
+      </div>
+    </div>
+    <div id="hostList"></div>
+  </div>
+</section>
+
+<!-- 8. Küsimuste muutmine -->
+<section id="scr-editor" class="screen hidden">
+  <div class="page">
+    <div class="page-head">
+      <h2>✏️ Küsimuste muutmine</h2>
+      <div class="acts">
+        <span class="saved-msg" id="savedMsg"></span>
+        <button class="btn sm" data-act="restore">Taasta algsed küsimused</button>
+        <button class="btn sm green" data-act="save-q">Salvesta</button>
+        <button class="btn sm" data-act="host-back">Tagasi</button>
+      </div>
+    </div>
+    <div class="ed-labels"><span>Väärtus</span><span>Vastus laual</span><span>Õige küsimus</span><span>Muud õiged sõnastused (komaga)</span></div>
+    <div id="editorList"></div>
+  </div>
+</section>
+
+<!-- Ülekatted -->
+<div id="ov-card" class="overlay hidden"><div class="sheet cardview" id="cardView"></div></div>
+
+<div id="ov-table" class="overlay hidden">
+  <div class="sheet tableview">
+    <h2>Kogu tabel</h2>
+    <div class="trows" id="tableRows"></div>
+    <div class="center"><button class="btn green" data-act="close-table">Tagasi lauale</button></div>
+  </div>
+</div>
+
+<div id="ov-pin" class="overlay hidden">
+  <div class="sheet small-sheet">
+    <h3>🔒 Mängujuhi vaade</h3>
+    <p>Sisesta PIN-kood</p>
+    <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+    <div class="pin-err" id="pinErr"></div>
+    <div class="center" style="margin-top:8px">
+      <button class="btn" data-act="pin-cancel">Tühista</button>
+      <button class="btn green" data-act="pin-open">Ava</button>
+    </div>
+  </div>
+</div>
+
+<div id="ov-confirm" class="overlay hidden">
+  <div class="sheet small-sheet">
+    <h3 id="confTitle"></h3>
+    <p id="confText"></p>
+    <div class="center">
+      <button class="btn" data-act="conf-no">Tühista</button>
+      <button class="btn primary" data-act="conf-yes" id="confYes">Jah</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+/* =========================================================
+   SISU: 5 kategooriat x 5 küsimust
+   a = vastus laual, q = õige küsimus, alt = muud õiged sõnastused
+   ========================================================= */
+const DEFAULT_CATS = [
+  {name:"Jõulupärimus", items:[
+    {a:"Põhjapõder, kelle punane helendav nina juhatas jõuluvana saani läbi udu.", q:"Kes on Rudolf?", alt:["Rudolph","Rudolf põhjapõder","punanina Rudolf"]},
+    {a:"Neli nädalat enne jõule, mil igal pühapäeval süüdatakse üks küünal rohkem.", q:"Mis on advent?", alt:["advendiaeg","advendid"]},
+    {a:"Igihaljas taim, mille all kohtunud kaks inimest peavad kombe kohaselt suudlema.", q:"Mis on puuvõõrik?", alt:["mistel","võõrik","harilik puuvõõrik","mistletoe"]},
+    {a:"Hommikumaa targad tõid Jeesuslapsele kingiks kulda, viirukit ja seda lõhnavat vaiku.", q:"Mis on mürr?", alt:["mirr","mürri"]},
+    {a:"Pühak, kelle säilmed viidi 1087. aastal Itaalia linna Barisse ja kellest sai alguse jõuluvana legend.", q:"Kes on püha Nikolaus?", alt:["Nikolaus","püha Nikolai","Nikolai","püha Nigulas","Nigulas","Nikolaos","Saint Nicholas"]}
+  ]},
+  {name:"Jõululaulud", items:[
+    {a:"Ingliskeelne jõululaul kuljustega saanisõidust, mille ära tunneb juba kahest esimesest sõnast.", q:"Mis on „Jingle Bells“?", alt:["Jingle Bell","Dzingel Bells"]},
+    {a:"Ansambli Wham! 1984. aasta hitt, kus laulja kinkis oma südame eelmistel jõuludel.", q:"Mis on „Last Christmas“?", alt:["Eelmised jõulud","Möödunud jõulud"]},
+    {a:"Saksa jõululaul puust, mille oksad on rohelised nii suvel kui ka talvel.", q:"Mis on „Oh kuusepuu“?", alt:["O kuusepuu","Oi kuusepuu","Kuusepuu","O Tannenbaum","Tannenbaum"]},
+    {a:"Austria jõululaul, mis kõlas esimest korda 1818. aasta jõululaupäeval Oberndorfi kirikus.", q:"Mis on „Püha öö“?", alt:["Püha öö, õnnistud öö","Stille Nacht","Silent Night","Vaikne öö"]},
+    {a:"Ukraina rahvaviisil laul pääsukesest, mida inglise keeles tuntakse nime all „Carol of the Bells“.", q:"Mis on „Štšedrik“?", alt:["Shchedryk","Štšedrõk","Schedryk","Shchedrik"]}
+  ]},
+  {name:"Jõulufilmid", items:[
+    {a:"Film, kus jõuludeks kogemata üksi koju jäänud poiss Kevin kaitseb maja kahe varga eest.", q:"Mis on „Üksinda kodus“?", alt:["Üksi kodus","Kodus üksi","Home Alone"]},
+    {a:"Roheline karvane tegelane, kes elab mäe otsas ja tahab all oru küla jõulud ära varastada.", q:"Kes on Grinch?", alt:["Grinch","Grintš","Grinč"]},
+    {a:"Film, kus põhjanabal päkapikkude seas üles kasvanud Buddy sõidab New Yorki oma isa otsima.", q:"Mis on „Päkapikk“?", alt:["Elf","Haldjas"]},
+    {a:"Charles Dickensi jutustus ihnsast Ebenezer Scrooge’ist, keda jõuluööl külastavad vaimud.", q:"Mis on „Jõululaul“?", alt:["A Christmas Carol","Christmas Carol","Jõulujutt"]},
+    {a:"1946. aasta film, kus ingel Clarence näitab George Baileyle, milline oleks maailm ilma temata.", q:"Mis on „Imeline elu“?", alt:["See on imeline elu","It's a Wonderful Life","Elu on imeline"]}
+  ]},
+  {name:"Eesti jõulud", items:[
+    {a:"Traditsiooniline jõulutoit, mis tehakse verest ja tangudest ning küpsetatakse ahjus krõbedaks.", q:"Mis on verivorst?", alt:["verivorstid"]},
+    {a:"Väikesed abilised, kes detsembris aknalauale pandud sussi sisse kommi toovad.", q:"Kes on päkapikud?", alt:["päkapikk","päkapikk"]},
+    {a:"Pühade ajaks välja kuulutatav aeg, mil tülid ja vaidlused peavad vaikima.", q:"Mis on jõulurahu?", alt:["jõulu rahu"]},
+    {a:"Õlgedest või pilliroost valmistatud kaunistus, mis riputati jõuluajaks tuppa lae alla.", q:"Mis on jõulukroon?", alt:["õlgkroon","õlekroon","laekroon","himmeli"]},
+    {a:"Rahvakalendri tähtpäev 21. detsembril, millega vanasti algas talurahva jõuluaeg.", q:"Mis on toomapäev?", alt:["tooma päev","toomasepäev","toomase päev"]}
+  ]},
+  {name:"Jõulud maailmas", items:[
+    {a:"Riik, kus Rovaniemi lähedal polaarjoonel asub jõuluvana küla.", q:"Mis on Soome?", alt:["Soomemaa","Finland","Suomi"]},
+    {a:"Alpimaade sarvedega karvane kuju, kes käib koos püha Nikolausega ulakaid lapsi hirmutamas.", q:"Kes on Krampus?", alt:["Krampused"]},
+    {a:"Riik, kus paljud pered söövad jõuludel traditsiooniliselt kiirtoidukohast ostetud praetud kana.", q:"Mis on Jaapan?", alt:["Japan","Nippon"]},
+    {a:"Riik, kus lastele käivad jõulude eel kingitusi toomas 13 vallatut jõulupoissi.", q:"Mis on Island?", alt:["Iceland","Jäämaa"]},
+    {a:"Itaalia pärimuse vana naine luuavarrel, kes 6. jaanuari ööl toob headele lastele kingitusi ja pahadele sütt.", q:"Kes on Befana?", alt:["La Befana","Befaana"]}
+  ]}
+];
+
+const VALUES=[100,200,300,400,500];
+const VCOL=['var(--c100)','var(--c200)','var(--c300)','var(--c400)','var(--c500)'];
+const TEAM_DOT=['#C4384B','#1F8A5C','#2F5FAE','#C8902A','#7B4DB3','#D2691E','#2A8C8C','#8C5A3C'];
+const DEFAULT_NAMES=["Päkapikud","Põhjapõdrad","Lumehelbed","Piparkoogid","Jõulutähed","Kommikepid","Lumememmed","Kuuseokkad"];
+const MIN_TEAMS=2, MAX_TEAMS=8;
+const PIN="0936";
+const TIMER_SECONDS=30;
+const LS={state:"pk_state_v1",q:"pk_questions_v1",pin:"pk_pin_ok",mute:"pk_mute"};
+
+/* ---------- Abifunktsioonid ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+let Q = loadQuestions();
+function loadQuestions(){
+  const saved=lsGet(LS.q);
+  if(saved && Array.isArray(saved) && saved.length===5 && saved.every(c=>c.items&&c.items.length===5)) return saved;
+  return clone(DEFAULT_CATS);
+}
+
+let S = lsGet(LS.state) || {screen:"home", teamNames:DEFAULT_NAMES.slice(0,3), teams:[], used:{}, history:[], golden:null};
+if(!S.teamNames) S.teamNames=DEFAULT_NAMES.slice(0,3);
+function save(){lsSet(LS.state,S)}
+
+let cur=null;          // avatud kaart
+let prevScreen=null;   // kuhu mängujuhi lehelt tagasi minna
+let rulesReturn="board";
+let timerId=null;
+
+/* ---------- Heli ---------- */
+let muted = lsGet(LS.mute)===true;
+let actx=null;
+function ac(){ if(!actx){ try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){} } if(actx&&actx.state==="suspended") actx.resume(); return actx; }
+function tone(f,start,dur,type="sine",vol=.16){
+  const a=ac(); if(!a||muted) return;
+  const t=a.currentTime+start, o=a.createOscillator(), g=a.createGain();
+  o.type=type; o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.015); g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+}
+const SND={
+  open(){ tone(1318,0,.5,"sine",.12); tone(1760,.09,.6,"sine",.10); tone(2637,.18,.5,"sine",.05); },
+  right(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.35,"triangle",.16)); },
+  wrong(){ tone(330,0,.28,"triangle",.18); tone(247,.22,.45,"triangle",.18); },
+  end(){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.13,i>4?.7:.25,"triangle",.17)); [0,.4,.8].forEach(d=>tone(2093,d+.9,.6,"sine",.05)); }
+};
+function renderMute(){ $("#muteBtn").textContent = muted?"🔕":"🔔"; }
+$("#muteBtn").onclick=()=>{ muted=!muted; lsSet(LS.mute,muted); renderMute(); if(!muted) tone(1047,0,.2,"sine",.1); };
+
+/* ---------- Ekraanid ---------- */
+const SCREENS=["home","rules","board","end","host","editor"];
+function show(name){
+  if(name!=="end"){ confettiRun++; const cv=$("#confetti"); cv.getContext("2d").clearRect(0,0,cv.width,cv.height); }
+  SCREENS.forEach(s=>$("#scr-"+s).classList.toggle("hidden",s!==name));
+  if(["home","rules","board","end"].includes(name)){ S.screen=name; save(); }
+  if(name==="home") renderHome();
+  if(name==="board") renderBoard();
+  if(name==="end") renderEnd();
+  if(name==="host") renderHost();
+  if(name==="editor") renderEditor();
+}
+function currentScreen(){ return SCREENS.find(s=>!$("#scr-"+s).classList.contains("hidden")); }
+
+/* ---------- 1. Avaleht ---------- */
+function renderHome(){
+  const box=$("#teamInputs"); box.innerHTML="";
+  S.teamNames.forEach((n,i)=>{
+    const row=document.createElement("div"); row.className="team-row";
+    row.innerHTML=`<span class="dot" style="background:${TEAM_DOT[i%8]}"></span>
+      <input value="${esc(n)}" placeholder="Võistkond ${i+1}" maxlength="28" aria-label="Võistkond ${i+1}">
+      <button class="x-btn" title="Eemalda" aria-label="Eemalda" ${S.teamNames.length<=MIN_TEAMS?"disabled":""}>×</button>`;
+    const inp=row.querySelector("input");
+    inp.oninput=()=>{S.teamNames[i]=inp.value; save();};
+    inp.onkeydown=e=>{ if(e.key==="Enter") startGame(); };
+    row.querySelector(".x-btn").onclick=()=>{ if(S.teamNames.length>MIN_TEAMS){S.teamNames.splice(i,1); save(); renderHome();} };
+    box.appendChild(row);
+  });
+  $("#addTeam").classList.toggle("hidden",S.teamNames.length>=MAX_TEAMS);
+}
+$("#addTeam").onclick=()=>{
+  if(S.teamNames.length>=MAX_TEAMS) return;
+  const used=new Set(S.teamNames);
+  S.teamNames.push(DEFAULT_NAMES.find(n=>!used.has(n))||"Võistkond "+(S.teamNames.length+1));
+  save(); renderHome();
+  const ins=document.querySelectorAll("#teamInputs input"); const last=ins[ins.length-1]; last.focus(); last.select();
+};
+function startGame(){
+  S.teamNames=S.teamNames.map((n,i)=>n.trim()||("Võistkond "+(i+1)));
+  S.teams=S.teamNames.map(n=>({name:n,score:0}));
+  S.used={}; S.history=[];
+  S.golden=Math.floor(Math.random()*5)+"-"+Math.floor(Math.random()*5);
+  save(); ac();
+  rulesReturn="board"; show("rules");
+}
+$("#startBtn").onclick=startGame;
+
+/* ---------- 2. Reeglid ---------- */
+$("#rulesGo").onclick=()=>show(rulesReturn);
+
+/* ---------- 3. Mängulaud ---------- */
+function usedCount(){ return Object.keys(S.used).length; }
+function ranked(){
+  const arr=S.teams.map((t,i)=>({...t,idx:i})).sort((a,b)=>b.score-a.score||a.idx-b.idx);
+  arr.forEach(t=>t.rank=1+arr.filter(o=>o.score>t.score).length);
+  return arr;
+}
+const MEDAL={1:"🥇",2:"🥈",3:"🥉"};
+function renderBoard(){
+  const b=$("#board"); b.innerHTML="";
+  Q.forEach(c=>{ const d=document.createElement("div"); d.className="cat"; d.textContent=c.name; b.appendChild(d); });
+  for(let r=0;r<5;r++) for(let c=0;c<5;c++){
+    const key=c+"-"+r, used=!!S.used[key];
+    const btn=document.createElement("button");
+    btn.className="cell"+(used?" used":"");
+    btn.style.setProperty("--vc",VCOL[r]);
+    btn.setAttribute("aria-label",Q[c].name+" "+VALUES[r]+(used?" (avatud)":""));
+    btn.innerHTML=used?"":`<div class="ball"><span class="num">${VALUES[r]}</span></div>`;
+    if(!used) btn.onclick=()=>openCard(c,r);
+    b.appendChild(btn);
+  }
+  // kelle kord
+  const n=S.teams.length;
+  $("#turnInfo").innerHTML = (n && usedCount()<25) ? `Valib: <b>${esc(S.teams[usedCount()%n].name)}</b>` : "";
+  $("#undoBtn").disabled = !S.history.length;
+  // top 3
+  const p=$("#podium"); p.innerHTML="";
+  ranked().slice(0,3).forEach(t=>{
+    const d=document.createElement("div"); d.className="pod"+(t.rank===1&&t.score>0?" first":"");
+    const medal=(t.score>0&&t.rank<=3)?MEDAL[t.rank]:"";
+    d.innerHTML=`${medal?`<span class="medal">${medal}</span>`:`<span class="place">${t.rank}.</span>`}
+      <span class="nm">${esc(t.name)}</span><span class="pts${t.score<0?" neg":""}">${t.score}</span>`;
+    p.appendChild(d);
+  });
+  if(n>3){ const bt=document.createElement("button"); bt.className="btn"; bt.textContent=`Kogu tabel · ${n} tiimi`; bt.onclick=openTable; p.appendChild(bt); }
+}
+
+/* ---------- 4.–5. Kaart ja kontroll ---------- */
+function cardValue(c,r){ return VALUES[r]*(S.golden===c+"-"+r?2:1); }
+function openCard(c,r){
+  if(S.used[c+"-"+r]) return;
+  cur={c,r,golden:S.golden===c+"-"+r,value:cardValue(c,r),answers:S.teams.map(()=>""),done:S.teams.map(()=>false),phase:"answer",verdicts:[],left:TIMER_SECONDS,hint:usedCount()<3};
+  $("#ov-card").classList.remove("hidden");
+  renderCard(); SND.open(); startTimer();
+  setTimeout(()=>{const i=document.querySelector("#cardView .arow input"); if(i) i.focus();},60);
+}
+function closeCard(){ stopTimer(); cur=null; $("#ov-card").classList.add("hidden"); }
+function startTimer(){
+  stopTimer(); updateTimer();
+  timerId=setInterval(()=>{ if(!cur) return stopTimer(); cur.left=Math.max(0,cur.left-1); updateTimer(); if(cur.left<=0) stopTimer(); },1000);
+}
+function stopTimer(){ if(timerId){clearInterval(timerId); timerId=null;} }
+function updateTimer(){
+  const t=document.querySelector("#cardView .timer"); if(!t||!cur) return;
+  const C=2*Math.PI*42;
+  t.querySelector(".tfg").style.strokeDashoffset = C*(1-cur.left/TIMER_SECONDS);
+  t.querySelector(".tnum").textContent=cur.left;
+  t.classList.toggle("warn",cur.left<=5);
+  const tu=document.querySelector("#cardView .timeup"); if(tu) tu.textContent = cur.left===0?"⏰ Aeg läbi!":"";
+}
+function headHTML(){
+  const C=2*Math.PI*42;
+  return `<div class="cv-head">
+    <div class="cv-cat">${esc(Q[cur.c].name)}<span class="cv-val" style="--vc:${VCOL[cur.r]}">${cur.value}${cur.golden?" ✨":""}</span></div>
+    ${cur.phase==="answer"?`<div class="timer"><svg viewBox="0 0 100 100"><circle class="tbg" cx="50" cy="50" r="42"/><circle class="tfg" cx="50" cy="50" r="42" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div class="tnum">${cur.left}</div></div>`:""}
+  </div>
+  ${cur.golden?`<div class="golden-tag">✨ Kuldne kaart – topeltpunktid</div>`:""}`;
+}
+function answerRowHTML(i){
+  const t=S.teams[i];
+  if(cur.done[i]) return `<div class="arow" data-i="${i}"><span class="tn" title="${esc(t.name)}">${esc(t.name)}</span><span class="given">✓ Vastus antud</span><button class="btn sm" data-edit="${i}">Muuda</button></div>`;
+  return `<div class="arow" data-i="${i}"><span class="tn" title="${esc(t.name)}">${esc(t.name)}</span><input placeholder="Mis on...?" value="${esc(cur.answers[i])}" data-in="${i}" autocomplete="off"><button class="btn sm green" data-ready="${i}">Valmis</button></div>`;
+}
+function doneCount(){ return cur.done.filter(Boolean).length; }
+function renderCard(){
+  const v=$("#cardView"), it=Q[cur.c].items[cur.r], n=S.teams.length;
+  v.classList.toggle("check",cur.phase==="check"); v.classList.toggle("many",n>4);
+  if(cur.phase==="answer"){
+    v.innerHTML = headHTML()+
+      `<div class="clue">${esc(it.a)}</div>`+
+      (cur.hint?`<div class="hint">💡 Vasta küsimusega: Mis on...? või Kes on...?</div>`:"")+
+      `<div class="answers${n>4?" two":""}">${S.teams.map((_,i)=>answerRowHTML(i)).join("")}</div>
+      <div class="cv-foot">
+        <div style="display:flex;gap:14px;align-items:center"><button class="btn" data-act="card-back">← Tagasi lauale</button><span class="timeup"></span></div>
+        <div class="right">
+          <button class="btn" data-act="reveal-now">Näita kohe</button>
+          <button class="btn primary" id="revealBtn" data-act="reveal">Näita õiget küsimust (${doneCount()}/${n} vastanud)</button>
+        </div>
+      </div>`;
+    bindAnswerRows(); updateRevealBtn(); updateTimer();
+  } else {
+    v.innerHTML = headHTML()+
+      `<div class="clue small">${esc(it.a)}</div>
+      <div class="solution">${esc(it.q)}</div>
+      <div class="answers${n>4?" two":""}">${S.teams.map((t,i)=>checkRowHTML(i)).join("")}</div>
+      <div class="cv-foot"><span></span><div class="right"><button class="btn green big" data-act="confirm">Kinnita punktid</button></div></div>`;
+    v.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; cur.verdicts[i].choice=b.dataset.v; renderCard(); });
+  }
+}
+function bindAnswerRows(){
+  const v=$("#cardView");
+  v.querySelectorAll("[data-in]").forEach(inp=>{
+    const i=+inp.dataset.in;
+    inp.oninput=()=>cur.answers[i]=inp.value;
+    inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); markDone(i); } };
+  });
+  v.querySelectorAll("[data-ready]").forEach(b=>b.onclick=()=>markDone(+b.dataset.ready));
+  v.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.edit; cur.done[i]=false; replaceRow(i); const inp=$(`#cardView [data-in="${i}"]`); if(inp){inp.focus(); inp.select();} updateRevealBtn(); });
+}
+function replaceRow(i){
+  const old=$(`#cardView .arow[data-i="${i}"]`); if(!old) return;
+  const tmp=document.createElement("div"); tmp.innerHTML=answerRowHTML(i);
+  old.replaceWith(tmp.firstElementChild); bindAnswerRows();
+}
+function markDone(i){
+  cur.done[i]=true; replaceRow(i); updateRevealBtn();
+  const next=cur.done.findIndex((d,j)=>!d&&j>i)>=0?cur.done.findIndex((d,j)=>!d&&j>i):cur.done.findIndex(d=>!d);
+  if(next>=0){ const inp=$(`#cardView [data-in="${next}"]`); if(inp) inp.focus(); }
+  else { const rb=$("#revealBtn"); if(rb) rb.focus(); }
+}
+function updateRevealBtn(){
+  const rb=$("#revealBtn"); if(!rb) return;
+  const n=S.teams.length, d=doneCount();
+  rb.textContent=`Näita õiget küsimust (${d}/${n} vastanud)`;
+  rb.disabled = d<n;
+}
+function reveal(){
+  stopTimer();
+  const it=Q[cur.c].items[cur.r];
+  cur.verdicts=S.teams.map((t,i)=>judge(cur.answers[i],it));
+  cur.phase="check"; renderCard();
+  const anyRight=cur.verdicts.some(v=>v.choice==="plus"), anyWrong=cur.verdicts.some(v=>v.choice==="minus");
+  if(anyRight) SND.right(); else if(anyWrong) SND.wrong();
+}
+function checkRowHTML(i){
+  const t=S.teams[i], vd=cur.verdicts[i], v=cur.value, a=cur.answers[i].trim();
+  return `<div class="arow"><span class="tn" title="${esc(t.name)}">${esc(t.name)}</span>
+    <span class="ans">${a?esc(a):`<span class="empty">— vastamata —</span>`}${vd.note?`<span class="note">${esc(vd.note)}</span>`:""}</span>
+    <div class="seg">
+      <button class="plus${vd.choice==="plus"?" on":""}" data-v="plus" data-i="${i}">+${v}</button>
+      <button class="minus${vd.choice==="minus"?" on":""}" data-v="minus" data-i="${i}">−${v}</button>
+      <button class="zero${vd.choice==="zero"?" on":""}" data-v="zero" data-i="${i}">0</button>
+    </div></div>`;
+}
+function confirmPoints(){
+  const key=cur.c+"-"+cur.r, v=cur.value;
+  const deltas=cur.verdicts.map(x=>x.choice==="plus"?v:x.choice==="minus"?-v:0);
+  deltas.forEach((d,i)=>S.teams[i].score+=d);
+  S.used[key]=true; S.history.push({key,deltas});
+  save(); closeCard();
+  if(usedCount()>=25){ show("end"); SND.end(); confetti(); }
+  else renderBoard();
+}
+
+/* ---------- Vastuste kontroll ---------- */
+function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim(); }
+const QFORM=/^(mis|kes|what|who)\b/;
+const PREFIX=/^(mis|kes|what|who)( (on|oli|olid|is|are|was|were))?( (need|see|the))?( |$)/;
+function stripQ(n){ return n.replace(PREFIX,"").trim(); }
+function lev(a,b){
+  if(a===b) return 0; if(!a.length) return b.length; if(!b.length) return a.length;
+  let prev=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){
+    const row=[i];
+    for(let j=1;j<=b.length;j++) row[j]=Math.min(prev[j]+1,row[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    prev=row;
+  }
+  return prev[b.length];
+}
+function close(a,b){
+  if(!a||!b) return false;
+  if(lev(a,b)<=Math.floor(b.length/5)) return true;
+  const a2=a.replace(/ /g,""), b2=b.replace(/ /g,"");
+  return lev(a2,b2)<=Math.floor(b2.length/5);
+}
+function judge(answer,it){
+  const n=norm(answer);
+  if(!n) return {choice:"zero",note:""};
+  const core=stripQ(n);
+  const targets=[it.q,...(it.alt||[])].map(x=>stripQ(norm(x))).filter(Boolean);
+  const ok=targets.some(t=>close(core,t));
+  const form=QFORM.test(n);
+  if(ok&&form) return {choice:"plus",note:""};
+  if(ok) return {choice:"minus",note:"Sisu on õige, aga vastus pole küsimuse kujul. Mängujuht otsustab."};
+  return {choice:"minus",note:""};
+}
+
+/* ---------- 6. Kogu tabel ---------- */
+function openTable(){
+  const r=ranked(), box=$("#tableRows");
+  box.className="trows"+(r.length<=3?" one":"");
+  // kaks tulpa: esimene pool vasakul, teine paremal
+  const half=Math.ceil(r.length/2), order=[];
+  if(r.length>3){ for(let i=0;i<half;i++){ order.push(r[i]); if(r[i+half]) order.push(r[i+half]); } } else order.push(...r);
+  box.innerHTML=order.map(t=>`<div class="trow"><span class="rk">${t.score>0&&t.rank<=3?MEDAL[t.rank]:t.rank+"."}</span><span class="nm">${esc(t.name)}</span><span class="pt${t.score<0?" neg":""}">${t.score}</span></div>`).join("");
+  $("#ov-table").classList.remove("hidden");
+}
+function closeTable(){ $("#ov-table").classList.add("hidden"); }
+
+/* ---------- 7. Lõpp ---------- */
+function renderEnd(){
+  const r=ranked(); const w=r.filter(t=>t.rank===1);
+  $("#winnerName").textContent=w.map(t=>t.name).join(" & ");
+  $("#winnerPts").textContent=(w[0]?w[0].score:0)+" punkti";
+  $("#top8").classList.toggle("two",r.length>4);
+  $("#top8").innerHTML=r.slice(0,8).map(t=>`<div class="trow"><span class="rk">${t.score>0&&t.rank<=3?MEDAL[t.rank]:t.rank+"."}</span><span class="nm">${esc(t.name)}</span><span class="pt${t.score<0?" neg":""}">${t.score}</span></div>`).join("");
+}
+let confettiRun=0;
+function confetti(){
+  const run=++confettiRun;
+  const cv=$("#confetti"), ctx=cv.getContext("2d");
+  const W=cv.width=innerWidth, H=cv.height=innerHeight;
+  const cols=["#C8902A","#E0B154","#C4384B","#1F8A5C","#2F5FAE","#7B4DB3","#F2C9C4"];
+  const P=Array.from({length:220},()=>({x:Math.random()*W,y:-20-Math.random()*H,w:6+Math.random()*8,h:8+Math.random()*10,c:cols[Math.random()*cols.length|0],vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,a:Math.random()*6,va:-.15+Math.random()*.3,round:Math.random()<.35}));
+  const t0=performance.now();
+  (function f(now){
+    ctx.clearRect(0,0,W,H);
+    if(run!==confettiRun) return;
+    const el=now-t0;
+    P.forEach(p=>{ p.y+=p.vy; p.x+=p.vx+Math.sin((p.y+p.a*40)/60); p.a+=p.va;
+      if(p.y>H+20 && el<4500){p.y=-20;p.x=Math.random()*W;}
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle=p.c;
+      if(p.round){ctx.beginPath();ctx.arc(0,0,p.w/2,0,7);ctx.fill();} else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*.6);
+      ctx.restore(); });
+    if(el<9000) requestAnimationFrame(f); else ctx.clearRect(0,0,W,H);
+  })(t0);
+}
+
+/* ---------- Võta tagasi ---------- */
+function undo(){
+  const h=S.history.pop(); if(!h) return;
+  h.deltas.forEach((d,i)=>{ if(S.teams[i]) S.teams[i].score-=d; });
+  delete S.used[h.key]; save();
+  show("board");
+}
+
+/* ---------- Kinnitusaken ---------- */
+let confCb=null;
+function askConfirm(title,text,yes,cb){
+  $("#confTitle").textContent=title; $("#confText").textContent=text; $("#confYes").textContent=yes; confCb=cb;
+  $("#ov-confirm").classList.remove("hidden");
+}
+function closeConfirm(){ $("#ov-confirm").classList.add("hidden"); confCb=null; }
+
+function newGame(){
+  S.teamNames=S.teams.length?S.teams.map(t=>t.name):S.teamNames;
+  S.teams=[]; S.used={}; S.history=[]; S.golden=null; save();
+  show("home");
+}
+
+/* ---------- 9. PIN ja mängujuhi leht ---------- */
+let pinCb=null;
+function requirePin(cb){
+  if(localStorage.getItem(LS.pin)==="1"){ cb(); return; }
+  pinCb=cb; $("#pinInput").value=""; $("#pinErr").textContent="";
+  $("#ov-pin").classList.remove("hidden"); setTimeout(()=>$("#pinInput").focus(),50);
+}
+function tryPin(){
+  if($("#pinInput").value.trim()===PIN){
+    localStorage.setItem(LS.pin,"1"); $("#ov-pin").classList.add("hidden");
+    const cb=pinCb; pinCb=null; if(cb) cb();
+  } else { $("#pinErr").textContent="Vale PIN, proovi uuesti."; $("#pinInput").select(); }
+}
+function cancelPin(){
+  $("#ov-pin").classList.add("hidden"); pinCb=null;
+  if(location.hash==="#juht") history.replaceState(null,"",location.pathname+location.search);
+}
+$("#pinInput").onkeydown=e=>{ if(e.key==="Enter") tryPin(); };
+
+function openHost(){
+  const cs=currentScreen();
+  if(cs!=="host"&&cs!=="editor") prevScreen=cs||S.screen||"home";
+  requirePin(()=>show("host"));
+}
+function renderHost(){
+  const hasGame=S.teams.length>0;
+  $("#hostList").innerHTML=Q.map((c,ci)=>`<div class="panel host-cat"><h3>${esc(c.name)}</h3>${
+    c.items.map((it,ri)=>{ const key=ci+"-"+ri; const g=hasGame&&S.golden===key;
+      return `<div class="host-item${S.used[key]?" used":""}"><span class="v" style="--vc:${VCOL[ri]}">${VALUES[ri]}</span>
+        <div class="a">${esc(it.a)}${g?`<span class="badge-gold">✨ kuldne kaart</span>`:""}</div>
+        <div><div class="q">${esc(it.q)}</div>${it.alt&&it.alt.length?`<div class="alts">Arvestatakse ka: ${esc(it.alt.join(", "))}</div>`:""}</div></div>`; }).join("")
+  }</div>`).join("");
+}
+function backToGame(){
+  if(location.hash==="#juht") history.replaceState(null,"",location.pathname+location.search);
+  const target=(prevScreen&&["home","rules","board","end"].includes(prevScreen))?prevScreen:(S.screen||"home");
+  show(S.teams.length||target==="home"?target:"home");
+}
+
+/* ---------- 8. Küsimuste muutmine ---------- */
+let draft=null;
+function renderEditor(){
+  draft=clone(Q); $("#savedMsg").textContent="";
+  $("#editorList").innerHTML=draft.map((c,ci)=>`<div class="panel ed-cat">
+    <input class="catname" data-cat="${ci}" value="${esc(c.name)}" aria-label="Kategooria nimi">
+    ${c.items.map((it,ri)=>`<div class="ed-row"><span class="v" style="--vc:${VCOL[ri]}">${VALUES[ri]}</span>
+      <textarea rows="2" data-f="a" data-c="${ci}" data-r="${ri}">${esc(it.a)}</textarea>
+      <input data-f="q" data-c="${ci}" data-r="${ri}" value="${esc(it.q)}">
+      <input data-f="alt" data-c="${ci}" data-r="${ri}" value="${esc((it.alt||[]).join(", "))}">
+    </div>`).join("")}</div>`).join("");
+  $("#editorList").querySelectorAll("[data-cat]").forEach(el=>el.oninput=()=>{draft[+el.dataset.cat].name=el.value; $("#savedMsg").textContent="";});
+  $("#editorList").querySelectorAll("[data-f]").forEach(el=>el.oninput=()=>{
+    const it=draft[+el.dataset.c].items[+el.dataset.r];
+    if(el.dataset.f==="alt") it.alt=el.value.split(",").map(s=>s.trim()).filter(Boolean); else it[el.dataset.f]=el.value;
+    $("#savedMsg").textContent="";
+  });
+}
+function saveQuestions(){
+  Q=clone(draft); lsSet(LS.q,Q);
+  $("#savedMsg").textContent="✓ Salvestatud";
+}
+function restoreQuestions(){
+  askConfirm("Taasta algsed küsimused?","Kõik sinu muudatused küsimustes kustutatakse.","Taasta",()=>{
+    localStorage.removeItem(LS.q); Q=clone(DEFAULT_CATS); renderEditor(); $("#savedMsg").textContent="✓ Algsed küsimused taastatud";
+  });
+}
+
+/* ---------- Nupud (delegeeritud) ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const a=b.dataset.act;
+  ({
+    host:openHost,
+    table:openTable,
+    "close-table":closeTable,
+    rules:()=>{ rulesReturn="board"; show("rules"); },
+    undo:()=>{ if(S.history.length) undo(); },
+    newgame:()=>askConfirm("Alusta uut mängu?","Praegused punktid kustutatakse. Võistkondade nimed jäävad alles.","Uus mäng",newGame),
+    "newgame-direct":newGame,
+    viewboard:()=>show("board"),
+    "card-back":closeCard,
+    "reveal-now":reveal,
+    reveal:()=>{ if(doneCount()>=S.teams.length) reveal(); },
+    confirm:confirmPoints,
+    "pin-cancel":cancelPin,
+    "pin-open":tryPin,
+    "conf-no":closeConfirm,
+    "conf-yes":()=>{ const cb=confCb; closeConfirm(); if(cb) cb(); },
+    "back-game":backToGame,
+    editor:()=>requirePin(()=>show("editor")),
+    "host-back":()=>show("host"),
+    "save-q":saveQuestions,
+    restore:restoreQuestions
+  }[a]||(()=>{}))();
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape") return;
+  if(!$("#ov-confirm").classList.contains("hidden")) return closeConfirm();
+  if(!$("#ov-pin").classList.contains("hidden")) return cancelPin();
+  if(!$("#ov-table").classList.contains("hidden")) return closeTable();
+  if(cur && cur.phase==="answer") return closeCard();
+});
+
+window.addEventListener("hashchange",()=>{ if(location.hash==="#juht") openHost(); });
+window.addEventListener("resize",()=>{});
+
+/* ---------- Käivitus ---------- */
+renderMute();
+(function init(){
+  let scr=S.screen||"home";
+  if(scr!=="home" && !S.teams.length) scr="home";
+  show(scr);
+  if(location.hash==="#juht") openHost();
+})();
+</script>
+</body>
+</html>
