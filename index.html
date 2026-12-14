@@ -612,18 +612,18 @@ button{cursor:pointer}
    ========================================================= */
 const DEFAULT_CATS = [
   {name:"Mis pakis on?", items:[
-    {a:"Kingitus, mille isa saab kolmandat aastat järjest ja mis on alati triibuline.", q:"Mis on sokid?", alt:["sokk","villased sokid","sokipaar","sokke"]},
-    {a:"Pehme pakk, mida vanaema on terve aasta kudunud ja mis sügeleb kaelas.", q:"Mis on sall?", alt:["villane sall","kaelasall","sallid"]},
-    {a:"Ümbrik, mis näeb välja nagu kingitus, aga tähendab tegelikult, et pead ise poodi minema.", q:"Mis on kinkekaart?", alt:["kinkekaardid","gift card","kinkekupong"]},
-    {a:"Kingitus, mis ei mahu ühtegi pakkepaberisse ja mida kaunistab ainult suur punane lehv.", q:"Mis on jalgratas?", alt:["ratas","rattad","jalgrattad"]},
-    {a:"Pakk, mille keegi kinkis sulle eelmisel aastal ja mille sa nüüd vaikselt kellelegi teisele edasi kingid.", q:"Mis on edasikingitud kingitus?", alt:["edasikingitus","edasikinkimine","edasi kingitud kingitus","regifting"]}
+    {a:"Triibuline kingitus, mille isa saab kolmandat aastat järjest. Neid on alati kaks tükki ja need käivad jalga.", q:"Mis on sokid?", alt:["sokk","villased sokid","sokipaar","sokke"]},
+    {a:"Pikk pehme villane asi, mida vanaema on terve aasta kudunud. See keeratakse talvel ümber kaela ja see sügeleb.", q:"Mis on sall?", alt:["villane sall","kaelasall","sallid"]},
+    {a:"Pangakaardi suurune plastkaart ümbrikus. Kinkija ei teadnud, mida osta, nii et sa pead ise poodi minema ja valima.", q:"Mis on kinkekaart?", alt:["kinkekaardid","gift card","kinkekupong"]},
+    {a:"Kahe ratta, pedaalide ja kellaga kingitus, mis ei mahu ühtegi pakkepaberisse. Seepärast seisab see kuuse kõrval ainult suure punase lehviga.", q:"Mis on jalgratas?", alt:["ratas","rattad","jalgrattad"]},
+    {a:"Pakk, mille keegi kinkis sulle eelmistel jõuludel ja mis seisis terve aasta kapis. Nüüd pakid sa selle uuesti ära ja kingid kellelegi teisele.", q:"Mis on edasikingitud kingitus?", alt:["edasikingitus","edasikinkimine","edasi kingitud kingitus","regifting"]}
   ]},
-  {name:"Emoji-filmid", items:[
-    {a:"🏠 👦 😱 🎄", q:"Mis on „Üksinda kodus“?", alt:["Üksi kodus","Kodus üksi","Home Alone"]},
-    {a:"💚 😠 🎁 🏔️", q:"Mis on „Grinch“?", alt:["Grinch","Kuidas Grinch jõulud varastas","Grinch varastas jõulud"]},
-    {a:"🧝 🎅 🗽 🍝", q:"Mis on „Päkapikk“?", alt:["Elf","Haldjas"]},
-    {a:"❄️ 👸 ⛄ 🏰", q:"Mis on „Lumekuninganna ja igavene talv“?", alt:["Lumekuninganna","Frozen","Jääkuninganna"]},
-    {a:"👻 👻 👻 💰 👴 🕯️", q:"Mis on „Jõululaul“?", alt:["A Christmas Carol","Christmas Carol","Scrooge","Jõulujutt"]}
+  {name:"Jõulud kassi pilgu läbi", items:[
+    {a:"Suur roheline mänguasi, mille inimesed tõid mulle tuppa ronimiseks.", q:"Mis on kuusk?", alt:["jõulukuusk","kuusepuu","jõulupuu","kuused"]},
+    {a:"Läikivad pallid, mida on nii mõnus käpaga oksalt põrandale lükata.", q:"Mis on jõuluehted?", alt:["kuuseehted","jõulukuulid","kuulid","ehted","kuuseehe","jõuluehe"]},
+    {a:"Krabisev paber, mille inimesed kingi ümbert ära rebivad. Minu jaoks on see kõige parem kingitus.", q:"Mis on pakkepaber?", alt:["kingipaber","paber","pakkepaberid","pakkimispaber"]},
+    {a:"Asi, mis kadus jõululaualt ja mille pärast kõik nüüd minu poole kahtlustavalt vaatavad.", q:"Mis on sink?", alt:["jõulusink","seapraad","praad","jõulupraad"]},
+    {a:"Punases kasukas habemik, kes tuleb uksest sisse ja kelle eest ma diivani alla peitu poen.", q:"Kes on jõuluvana?", alt:["jõuluvanad","Santa","näärivana","Santa Claus"]}
   ]},
   {name:"Jõululaua saladused", items:[
     {a:"Toit, millest kõik ütlevad, et rohkem ei jaksa, aga 26. detsembril on see ikka otsas.", q:"Mis on verivorst?", alt:["verivorstid"]},
@@ -639,12 +639,12 @@ const DEFAULT_CATS = [
     {a:"See, mida jõuluvana nõuab, enne kui ta paki kätte annab.", q:"Mis on salm?", alt:["luuletus","jõulusalm","laul","jõululuuletus"]},
     {a:"Kõige kauem kestev jõulutraditsioon: see, mida süüakse külmkapist veel 3. jaanuaril.", q:"Mis on ülejäägid?", alt:["jäägid","toidujäägid","jõuluülejäägid","jõulutoidu jäägid"]}
   ]},
-  {name:"Jõulud maailmas", items:[
-    {a:"Riik, kus jõuluvanal on oma küla ja postkontor ning kuhu lapsed üle maailma kirju saadavad.", q:"Mis on Soome?", alt:["Soomemaa","Finland","Suomi"]},
-    {a:"Riik, kus paljud pered tellivad jõuluõhtuks kiirtoidukohast praekana.", q:"Mis on Jaapan?", alt:["Japan","Nippon"]},
-    {a:"Alpimaade karvane sarvedega kuju, kes käib jõuluajal ulakaid lapsi hirmutamas.", q:"Kes on Krampus?", alt:["Krampused"]},
-    {a:"Riik, kus 13 vallatut jõulupoissi toovad headele lastele kingitusi ja pahadele kingasse mädanenud kartuli.", q:"Mis on Island?", alt:["Iceland","Jäämaa"]},
-    {a:"Kataloonia naeratav puupakk, keda lapsed kepiga taovad, kuni ta neile maiustused välja kakab.", q:"Mis on Caga Tió?", alt:["Tió","Tió de Nadal","Caga Tio","Tio de Nadal"]}
+  {name:"Laste jõulufilmid", items:[
+    {a:"Naljakas lumememm, kes armastab sooje kallistusi ja unistab suvest. Ta on Elsa ja Anna parim sõber.", q:"Kes on Olaf?", alt:["Olav","Olaf lumememm"]},
+    {a:"Põhjapõder, kelle helendava punase nina üle teised naersid, kuni ta jõuluvana saani udus õigele teele juhatas.", q:"Kes on Rudolf?", alt:["Rudolph","Rudolf põhjapõder","punanina Rudolf"]},
+    {a:"Roheline karvane pahur tegelane, kes elab mäe otsas koos koer Maxiga ja tahab kõigi jõulud ära varastada.", q:"Kes on Grinch?", alt:["Grinch","Grintš","Grinč"]},
+    {a:"Poiss, kes jäetakse kogemata jõuludeks üksi koju. Ta püüab kaks vargat naljakate lõksudega kinni.", q:"Kes on Kevin?", alt:["Kevin McCallister","Kevin Mccallister"]},
+    {a:"Võlurong, mis viib lapsed jõuluööl põhjapoolusele jõuluvana juurde.", q:"Mis on Polaarekspress?", alt:["Polar Express","Polaar ekspress","Polaarrong","polaarekspressi"]}
   ]}
 ];
 
@@ -655,7 +655,7 @@ const DEFAULT_NAMES=["Päkapikud","Põhjapõdrad","Lumehelbed","Piparkoogid","J�
 const MIN_TEAMS=2, MAX_TEAMS=8;
 const PIN="0936";
 const TIMER_SECONDS=30;
-const LS={state:"pk_state_v1",q:"pk_questions_v2",pin:"pk_pin_ok",mute:"pk_mute"};
+const LS={state:"pk_state_v1",q:"pk_questions_v3",pin:"pk_pin_ok",mute:"pk_mute"};
 
 /* ---------- Abifunktsioonid ---------- */
 const $=s=>document.querySelector(s);
