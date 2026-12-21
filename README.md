@@ -14,3 +14,7 @@ Laual on peidus üks kuldne kaart, mis annab topeltpunktid. Mäng hoiab seisu br
 
 - ⚙️ nupp või aadressi lõpp `#juht` avab mängujuhi vaate (PIN-iga), kus on kõik õiged küsimused.
 - Sealt saab avada ka küsimuste muutmise lehe. Muudatused salvestuvad selle brauseri mällu.
+
+## Telefonid (mängija vaade)
+
+Kui mäng on avatud veebiaadressilt (GitHub Pages), tekib pärast võistkondade sisestamist QR-kood. Mängijad skännivad selle, valivad oma võistkonna ja näevad telefonis ainult küsimust, vastuse lahtrit ja „Saada vastus“ nuppu. Ühendus käib otse brauserite vahel (PeerJS tasuta vahendusteenus), kontot ega serverit pole vaja, aga internet peab olema. Telefon ei ole kohustuslik – vastuseid saab ka suurel ekraanil sisestada.
