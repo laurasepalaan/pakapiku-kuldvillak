@@ -3072,12 +3072,12 @@ var qrcode = function() {
    a = vastus laual, q = õige küsimus, alt = muud õiged sõnastused
    ========================================================= */
 const DEFAULT_CATS = [
-  {name:"Mis pakis on?", items:[
-    {a:"Triibuline kingitus, mille isa saab kolmandat aastat järjest. Neid on alati kaks tükki ja need käivad jalga.", q:"Mis on sokid?", alt:["sokk","villased sokid","sokipaar","sokke"]},
-    {a:"Pikk pehme villane asi, mida vanaema on terve aasta kudunud. See keeratakse talvel ümber kaela ja see sügeleb.", q:"Mis on sall?", alt:["villane sall","kaelasall","sallid"]},
-    {a:"Pangakaardi suurune plastkaart ümbrikus. Kinkija ei teadnud, mida osta, nii et sa pead ise poodi minema ja valima.", q:"Mis on kinkekaart?", alt:["kinkekaardid","gift card","kinkekupong"]},
-    {a:"Kahe ratta, pedaalide ja kellaga kingitus, mis ei mahu ühtegi pakkepaberisse. Seepärast seisab see kuuse kõrval ainult suure punase lehviga.", q:"Mis on jalgratas?", alt:["ratas","rattad","jalgrattad"]},
-    {a:"Pakk, mille keegi kinkis sulle eelmistel jõuludel ja mis seisis terve aasta kapis. Nüüd pakid sa selle uuesti ära ja kingid kellelegi teisele.", q:"Mis on edasikingitud kingitus?", alt:["edasikingitus","edasikinkimine","edasi kingitud kingitus","regifting"]}
+  {name:"Brainrot ja släng", items:[
+    {a:"Hai, kes kannab kolme sinist tossu.", q:"Kes on Tralalero Tralala?", alt:["Tralalero Tralala","Tralalero","Tralalelo Tralala","Tralalero Tralalà","Tra la lero tra la la","Tralalero tralala hai","Tralala"]},
+    {a:"Baleriin, kellel on pea asemel kohvitass.", q:"Kes on Ballerina Cappuccina?", alt:["Ballerina Cappuccina","Ballerina Capuccina","Ballerina Cappucina","Ballerina Kapputšiina","Ballerina Kaputsiina","Ballerina Cappuccino","Baleriin Cappuccina","Cappuccina","Ballerina"]},
+    {a:"Kaks numbrit, mida lapsed hüüavad ja kätega üles-alla kaaluvad. Täiskasvanud ei saa aru, miks.", q:"Mis on 6–7?", alt:["6-7","6 7","67","6 ja 7","six seven","six-seven","sixseven","kuus seitse","kuus-seitse","kuus ja seitse","kuuskümmend seitse"]},
+    {a:"Sul on seda siis, kui oskad kedagi ühe lausega ära võluda. Vanaisa ajal oli see „šarm“.", q:"Mis on rizz?", alt:["riz","ris","rizzi","riss","rits","charisma"]},
+    {a:"Pesapallikurikaga puust tegelane, kelle nimi algab kolme trummilöögiga.", q:"Kes on Tung Tung Tung Sahur?", alt:["Tung Tung Tung Sahur","Tung Tung Tung Tung Tung Tung Tung Tung Tung Sahur","Tung tung sahur","Tun tun tun sahur","Tung Tung Tung Sahuur","Tung Tung Tung Saahur","Tungtungtung sahur","Tung Tung Tung","Sahur"]}
   ]},
   {name:"Jõulud kassi pilgu läbi", items:[
     {a:"Suur roheline mänguasi, mille inimesed tõid mulle tuppa ronimiseks.", q:"Mis on kuusk?", alt:["jõulukuusk","kuusepuu","jõulupuu","kuused"]},
@@ -3093,12 +3093,12 @@ const DEFAULT_CATS = [
     {a:"McClane’i naise nimi, mis on inglise keeles ka okkalise jõulutaime nimi.", q:"Kes on Holly?", alt:["Holly Gennaro","Holly McClane","Holly Gennero"]},
     {a:"John McClane’i kuulus hüüdlause, mille ta raadiosaatjasse ütleb. Kaks esimest sõna kõlavad nagu kauboi rõõmuhõise, kolmandat sõna lastele ette ei loeta.", q:"Mis on „Yippee-ki-yay“?", alt:["Yippee ki yay","Yippie kai yay","Yippie ki yay","Yippee kai yay","Jippii kai jei","Jippii ka jei","Jipii ka jei","Jippi kai jei","Jippii ki jei","Yippee-ki-yay motherfucker","Yippee ki yeah","yipikaye","yipikayay","jipikajei","jipikaje"]}
   ]},
-  {name:"Pere jõuluklassika", items:[
-    {a:"Asi, mida keegi 24. detsembril kell viis üles ei leia, kuigi see oli eelmisel aastal kindlasti siin.", q:"Mis on kleeplint?", alt:["teip","kleepteip","skotš","kleepekas"]},
-    {a:"Eelmisel aastal hoolikalt kokku pandud, aga nüüd jälle üks suur sõlm, milles põleb pool pirne.", q:"Mis on jõulutuled?", alt:["tulukesed","valguskett","tuled","jõulutulede kett"]},
-    {a:"Need ilmuvad põrandale juba kolmandal päeval ja leiad neid sokkidest veel märtsis.", q:"Mis on kuuseokkad?", alt:["okkad","okas","kuuseokas","okkaid"]},
-    {a:"See, mida jõuluvana nõuab, enne kui ta paki kätte annab.", q:"Mis on salm?", alt:["luuletus","jõulusalm","laul","jõululuuletus"]},
-    {a:"Kõige kauem kestev jõulutraditsioon: see, mida süüakse külmkapist veel 3. jaanuaril.", q:"Mis on ülejäägid?", alt:["jäägid","toidujäägid","jõuluülejäägid","jõulutoidu jäägid"]}
+  {name:"Jõulud köögis", items:[
+    {a:"Pruun küpsis, mille tainas kaob kausist enne, kui ahi soojaks läheb.", q:"Mis on piparkook?", alt:["piparkoogid","piparkoogitainas","piparkoogi tainas","piparkoogimees","piparkooke"]},
+    {a:"Oranž puuvili, mille koore lõhn reedab kohe, kes kommikotis käis.", q:"Mis on mandariin?", alt:["mandariinid","mandariini","apelsin","klementiin"]},
+    {a:"Tume ja krõbe jõuluroog, mis lõhkeb pannil just siis, kui külalised tulevad. Kõrvale käib pohlamoos.", q:"Mis on verivorst?", alt:["verivorstid","verivorsti","vorst","jõuluvorst","verikäkk"]},
+    {a:"See köögivili seisab nädalaid tünnis, läheb „halvaks“ ja pannakse siis uhkelt prae kõrvale.", q:"Mis on hapukapsas?", alt:["hapukapsad","hapukapsast","kapsas","mulgikapsas","hapu kapsas"]},
+    {a:"Külm liharoog, mis väriseb taldrikul rohkem kui laps jõuluvana ees.", q:"Mis on sült?", alt:["süld","sülti","sülte","seasült","tarretis","külmroog"]}
   ]},
   {name:"Laste jõulufilmid", items:[
     {a:"Naljakas lumememm, kes armastab sooje kallistusi ja unistab suvest. Ta on Elsa ja Anna parim sõber.", q:"Kes on Olaf?", alt:["Olav","Olaf lumememm"]},
@@ -3116,7 +3116,7 @@ const DEFAULT_NAMES=["Päkapikud","Põhjapõdrad","Lumehelbed","Piparkoogid","J�
 const MIN_TEAMS=2, MAX_TEAMS=8;
 const PIN="0936";
 const TIMER_SECONDS=60;
-const LS={state:"pk_state_v1",q:"pk_questions_v3",pin:"pk_pin_ok",mute:"pk_mute"};
+const LS={state:"pk_state_v1",q:"pk_questions_v4",pin:"pk_pin_ok",mute:"pk_mute"};
 
 /* ---------- Abifunktsioonid ---------- */
 const $=s=>document.querySelector(s);
